@@ -21,7 +21,8 @@
    `assets/`), pas `app.py`, `pages/`, `outils/`, `CLAUDE.md`, `README.md` : c’est ce que
    fait `outils/construire.sh` (prêt depuis le 29/11/2026). Réglages Cloudflare Pages :
    préréglage « Aucun », commande de construction `sh outils/construire.sh`, répertoire de
-   sortie `dist` (`dist/` est dans .gitignore). Proposé au propriétaire le 29/11/2026 :
+   sortie `dist` (`dist/` est dans .gitignore). Proposé au propriétaire le 29/11/2026
+   (il préfère attendre : rien à faire tant qu’il ne le demande pas) :
    créer le projet Cloudflare tout de suite (compte au nom de l’entreprise,
    bococon.contact@gmail.com), avec pour l’instant la branche de travail
    `claude/great-cray-oy302g` comme branche de production (`main` est en retard : ancienne
