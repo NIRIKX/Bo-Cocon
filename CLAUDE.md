@@ -18,9 +18,16 @@
    le gratuit de Netlify, 300 crédits, coupe le site quand ils sont épuisés). Branche de
    production : `main`.
    Ne publier que les fichiers du site (les `*.html` de la racine, `css/`, `js/`,
-   `assets/`), pas `app.py`, `pages/`, `outils/`, `CLAUDE.md`, `README.md` : par exemple
-   une commande de construction qui les copie dans un dossier `dist/`, publié comme
-   dossier de sortie. Cloudflare Pages enlève « .html » des adresses (/formules) : les
+   `assets/`), pas `app.py`, `pages/`, `outils/`, `CLAUDE.md`, `README.md` : c’est ce que
+   fait `outils/construire.sh` (prêt depuis le 29/11/2026). Réglages Cloudflare Pages :
+   préréglage « Aucun », commande de construction `sh outils/construire.sh`, répertoire de
+   sortie `dist` (`dist/` est dans .gitignore). Proposé au propriétaire le 29/11/2026 :
+   créer le projet Cloudflare tout de suite (compte au nom de l’entreprise,
+   bococon.contact@gmail.com), avec pour l’instant la branche de travail
+   `claude/great-cray-oy302g` comme branche de production (`main` est en retard : ancienne
+   fusion PR #1) ; l’adresse gratuite bo-cocon.pages.dev remplacerait Streamlit. À la fin :
+   tout regrouper sur `main`, passer la branche de production sur `main` (la branche de
+   travail devient le brouillon, adresse d’aperçu), puis relier bococon.fr. Cloudflare Pages enlève « .html » des adresses (/formules) : les
    liens en « formules.html » restent valables (redirection).
 3. Ensuite : relier le domaine **bococon.fr** (celui de la carte de visite). Pour le domaine
    nu sur Cloudflare Pages, la gestion du domaine (serveurs DNS) doit passer chez
