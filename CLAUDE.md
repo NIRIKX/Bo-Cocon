@@ -130,6 +130,14 @@
   dos de ces 3 bocaux, un lien `.jar__option` y mène. Avantages : Zéro achat, Conservation
   saine (remplace « Gain de place », demande de la cuisinière), Du four à la table. La clause juridique (consigne et
   caution) va dans les CGV / le devis, pas sur le site. Pas encore de case « option bocaux » dans Réserver / Offrir.
+- Bandeau du crédit d’impôt (`#credit-impot`, formules.html) : sous le texte, phrase « Ce
+  service est mis en place par l’Urssaf et la Direction générale des Finances publiques. Vous
+  trouverez les informations supplémentaires ici. » ; « ici » ouvre la suite (`<details
+  class="tax__more">`, sans JS) : informations obligatoires sur l’avance immédiate, texte
+  donné par la cuisinière le 03/12/2026 (adhésion pas obligatoire, conditions, fonctionnement,
+  48 h, contact = l’organisme de services à la personne), avec un lien « plafonds de crédit
+  d’impôt » vers impots.gouv.fr/portail/particulier/emploi-domicile. Le « 50 % » reste en
+  place à l’ouverture (`align-items: start` + `margin-top` de `.tax__figure`).
 - Pages et menu : Accueil (`./`, ajouté le 21/11/2026 : sans lui, le propriétaire croyait
   que la première page — titre et grand « B » — avait disparu), Le concept (`concept.html` : `#approche`, `#parcours`, `#deroule` fond
   taupe clair, `#engagements` fond lin), Formules (`formules.html` : `#formules`,
