@@ -206,6 +206,11 @@
   (`touchmove` / `wheel` sur l’en-tête). Le body utilise `overflow-x: clip`.
   Tests Playwright : toucher avec `touchscreen.tap(x, y)` (`locator.tap()` fait défiler la
   page tout seul) et faire défiler au doigt avec `Input.dispatchTouchEvent` (CDP).
+- Version de Streamlit bloquée sous 1.69 (`requirements.txt` : `streamlit>=1.36,<1.69`,
+  05/12/2026) : depuis 1.68, Streamlit annonce la suppression de `components.html` (à
+  remplacer par `st.iframe`, qui ne crée pas le même cadre : js/main.js et `openFromHost`
+  seraient à revérifier). Testé avec 1.68.0 (tous les parcours, ordinateur et téléphone).
+  Le 05/12/2026, la cuisinière voyait le site « mouliner » ; le site marchait en local.
 - Streamlit ne se met pas toujours à jour tout seul après un push : si le propriétaire voit
   encore l’ancienne version, lui faire relancer l’appli (share.streamlit.io → ⋮ à côté de
   l’appli → « Reboot »), puis fermer et rouvrir l’onglet.
