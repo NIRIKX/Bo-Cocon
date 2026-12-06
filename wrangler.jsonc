@@ -1,0 +1,13 @@
+// Bo'Cocon — réglages Cloudflare (le site est publié comme « Worker » avec des fichiers fixes).
+// Réglages du projet dans Cloudflare (Workers & Pages → Create application → From Git repository) :
+//   Nom du projet         : bo-cocon (doit être le même que "name" ci-dessous)
+//   Commande de construction (Build command) : sh outils/construire.sh
+//   Commande de déploiement (Deploy command) : npx wrangler deploy
+// Seul le dossier dist/ (fabriqué par outils/construire.sh) est publié.
+{
+  "name": "bo-cocon",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}
