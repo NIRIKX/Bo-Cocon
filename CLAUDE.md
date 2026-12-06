@@ -30,11 +30,28 @@
    tout regrouper sur `main`, passer la branche de production sur `main` (la branche de
    travail devient le brouillon, adresse d’aperçu), puis relier bococon.fr. Cloudflare Pages enlève « .html » des adresses (/formules) : les
    liens en « formules.html » restent valables (redirection).
+   **Fait le 06/12/2026** (Streamlit ne s’ouvrait plus sur téléphone) : compte Cloudflare
+   « bococon.contact@gmail.com » ; dans le tableau de bord, Pages est devenu « legacy », le
+   site est donc un **Worker** avec des fichiers fixes : projet `bo-cocon` (Workers & Pages
+   → Create application → From Git repository → GitHub, accès au seul dépôt Bo-Cocon),
+   commande de construction `sh outils/construire.sh`, commande de déploiement
+   `npx wrangler deploy`, réglages dans `wrangler.jsonc` (`"name": "bo-cocon"`, dossier
+   `./dist`) ; branche de production réglée sur `claude/great-cray-oy302g` (Paramètres →
+   Construire → Branche de production ; « main » au départ, d’où un premier essai raté).
+   Chaque push sur cette branche met le site à jour.
 3. Ensuite : relier le domaine **bococon.fr** (celui de la carte de visite). Décidé avec le
    propriétaire le 06/12/2026 : le domaine s’achète chez **OVHcloud** (environ 10 € TTC par
    an ; au nom de l’entreprise, avec bococon.contact@gmail.com, renouvellement automatique,
    sans les options d’hébergement ou d’e-mail proposées), le site va sur **Cloudflare
-   Pages** ; pas encore, à faire quand il le demande. Pour le domaine
+   Pages** (en fait un Worker, voir plus haut). **bococon.fr acheté le 06/12/2026** chez
+   OVHcloud : 3 ans (18,70 € TTC, 1re année offerte ; renouvellement en décembre 2029 à
+   7,79 € HT/an), titulaire / administrateur / technique : Shannon Gaidoz (47 rue Vivienne,
+   75002 Paris, bococon.contact@gmail.com) ; options DNSSEC et e-mail Zimbra enlevées,
+   aucun hébergement ni DNS Anycast. Double authentification OVH pas encore activée (à
+   faire avec la cuisinière, SMS sur son téléphone). Reste : ajouter bococon.fr dans
+   Cloudflare (offre gratuite), mettre chez OVH les serveurs DNS donnés par Cloudflare
+   (vérifier avant que DNSSEC est bien coupé chez OVH), puis ajouter bococon.fr et
+   www.bococon.fr comme domaines du Worker. Pour le domaine
    nu sur Cloudflare Pages, la gestion du domaine (serveurs DNS) doit passer chez
    Cloudflare : changer les serveurs DNS chez le vendeur du domaine (à demander au
    propriétaire : où il a été acheté, identifiants). Vérifier avant qu’aucune adresse
