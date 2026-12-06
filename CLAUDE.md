@@ -30,7 +30,11 @@
    tout regrouper sur `main`, passer la branche de production sur `main` (la branche de
    travail devient le brouillon, adresse d’aperçu), puis relier bococon.fr. Cloudflare Pages enlève « .html » des adresses (/formules) : les
    liens en « formules.html » restent valables (redirection).
-3. Ensuite : relier le domaine **bococon.fr** (celui de la carte de visite). Pour le domaine
+3. Ensuite : relier le domaine **bococon.fr** (celui de la carte de visite). Décidé avec le
+   propriétaire le 06/12/2026 : le domaine s’achète chez **OVHcloud** (environ 10 € TTC par
+   an ; au nom de l’entreprise, avec bococon.contact@gmail.com, renouvellement automatique,
+   sans les options d’hébergement ou d’e-mail proposées), le site va sur **Cloudflare
+   Pages** ; pas encore, à faire quand il le demande. Pour le domaine
    nu sur Cloudflare Pages, la gestion du domaine (serveurs DNS) doit passer chez
    Cloudflare : changer les serveurs DNS chez le vendeur du domaine (à demander au
    propriétaire : où il a été acheté, identifiants). Vérifier avant qu’aucune adresse
@@ -210,7 +214,10 @@
   05/12/2026) : depuis 1.68, Streamlit annonce la suppression de `components.html` (à
   remplacer par `st.iframe`, qui ne crée pas le même cadre : js/main.js et `openFromHost`
   seraient à revérifier). Testé avec 1.68.0 (tous les parcours, ordinateur et téléphone).
-  Le 05/12/2026, la cuisinière voyait le site « mouliner » ; le site marchait en local.
+  Depuis le 04/12/2026 au soir, l’appli Streamlit ne s’ouvre plus (Samsung : page
+  Streamlit « l’appli n’existe pas » ; iPhone : rond qui tourne sans fin) alors que le site
+  marche en local : panne côté Streamlit (seul le compte qui a créé l’appli peut la
+  réparer). Proposé le 06/12/2026 : passer sur Cloudflare Pages sans attendre le domaine.
 - Streamlit ne se met pas toujours à jour tout seul après un push : si le propriétaire voit
   encore l’ancienne version, lui faire relancer l’appli (share.streamlit.io → ⋮ à côté de
   l’appli → « Reboot »), puis fermer et rouvrir l’onglet.
