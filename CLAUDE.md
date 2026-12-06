@@ -48,10 +48,15 @@
    7,79 € HT/an), titulaire / administrateur / technique : Shannon Gaidoz (47 rue Vivienne,
    75002 Paris, bococon.contact@gmail.com) ; options DNSSEC et e-mail Zimbra enlevées,
    aucun hébergement ni DNS Anycast. Double authentification OVH pas encore activée (à
-   faire avec la cuisinière, SMS sur son téléphone). Reste : ajouter bococon.fr dans
-   Cloudflare (offre gratuite), mettre chez OVH les serveurs DNS donnés par Cloudflare
-   (vérifier avant que DNSSEC est bien coupé chez OVH), puis ajouter bococon.fr et
-   www.bococon.fr comme domaines du Worker. Pour le domaine
+   faire avec la cuisinière, SMS sur son téléphone). Adresse gratuite du site :
+   https://bo-cocon.bococon-contact.workers.dev (`"workers_dev": true` dans wrangler.jsonc ;
+   marche sur les téléphones, vérifié par le propriétaire le 06/12/2026). bococon.fr ajouté
+   dans Cloudflare (offre Free, aucun enregistrement DNS au départ) ; serveurs DNS chez OVH
+   remplacés le 06/12/2026 par **carlane.ns.cloudflare.com** et **yahir.ns.cloudflare.com**
+   (DNSSEC coupé chez OVH, protection contre le transfert gardée ; le premier essai n’avait
+   pas été enregistré, le second oui : « en cours d’activation »). Reste, quand Cloudflare
+   dit bococon.fr « actif » : Worker bo-cocon → Domaines → « Ajouter un domaine » →
+   bococon.fr, puis www.bococon.fr. Pour le domaine
    nu sur Cloudflare Pages, la gestion du domaine (serveurs DNS) doit passer chez
    Cloudflare : changer les serveurs DNS chez le vendeur du domaine (à demander au
    propriétaire : où il a été acheté, identifiants). Vérifier avant qu’aucune adresse
