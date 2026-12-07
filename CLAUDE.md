@@ -12,7 +12,7 @@
   par le propriétaire). Site sur Cloudflare depuis le 06/12/2026 ; Streamlit abandonné
   (l’appli ne s’ouvrait plus sur les téléphones depuis le 04/12/2026) : app.py,
   requirements.txt, .streamlit/ et le code du site « intégré » (js/main.js, `.st-page`)
-  enlevés le 07/12/2026 (Netlify écarté le 24/10/2026 : son offre gratuite coupe le site
+  enlevés le 07/12/2026, appli Streamlit supprimée par le propriétaire le même jour (Netlify écarté le 24/10/2026 : son offre gratuite coupe le site
   quand ses crédits sont épuisés).
 - Hébergement : compte Cloudflare « bococon.contact@gmail.com ». Pages étant « legacy » dans
   le tableau de bord, le site est un **Worker** avec des fichiers fixes : projet `bo-cocon`
