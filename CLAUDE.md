@@ -40,8 +40,12 @@
   « active », offre Free ; DNSSEC coupé chez OVH, protection contre le transfert gardée).
 - Reste à faire avec la cuisinière : double authentification sur OVH et Cloudflare (sur son
   téléphone), noter ses identifiants (Gmail, OVH, Cloudflare), vérifier chez OVH le
-  renouvellement automatique. Plus tard, si le propriétaire le veut : signaler le site à
-  Google (Search Console) pour qu’il apparaisse plus vite dans les recherches.
+  renouvellement automatique.
+- **À rappeler au propriétaire** (il l’a demandé le 07/12/2026) chaque fois qu’on fait la
+  liste de ce qui reste à faire : signaler le site à Google (Google Search Console, avec
+  bococon.contact@gmail.com, vérification par un enregistrement DNS dans Cloudflare) pour
+  qu’il apparaisse plus vite dans les recherches. Pour l’instant on attend que Google le
+  trouve tout seul.
 - **Quand le propriétaire dit que le site est fini** (pas encore : la cuisinière veut
   peut-être ajouter des choses) : tout regrouper sur `main` (en retard : ancienne fusion
   PR #1) et en faire la branche de production (la branche de travail devient alors un
