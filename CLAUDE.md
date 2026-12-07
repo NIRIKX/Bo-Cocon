@@ -94,6 +94,15 @@
   et elle l’envoie (« Envoyer la carte » = partage du téléphone, WhatsApp, e-mail…) ou la
   télécharge en image (PNG). Date de validité facultative. Étape 3 d’Offrir changée en
   conséquence. Styles `.atelier…` dans css/style.css.
+- Paiement (demandé par le propriétaire le 07/12/2026, rien de fait) : aujourd’hui, pas de
+  paiement sur le site (virement ou CESU préfinancé, d’après les CGV). Expliqué : avec
+  l’avance immédiate du crédit d’impôt, le client paie sa moitié à l’Urssaf (pas au site) ;
+  un paiement par carte (lien Stripe / SumUp envoyé par elle, ou bouton « Payer » sur le
+  site) servirait surtout aux cartes cadeaux et aux clients sans avance immédiate ; compte
+  à ouvrir par elle (SIRET, RIB, identité) ; CGV et confidentialité à compléter avec son
+  accord. Questions posées, réponses attendues : est-elle inscrite à l’avance immédiate /
+  a-t-elle un logiciel de facturation ? carte pour tout ou seulement les cartes cadeaux ?
+  a-t-elle déjà une appli de paiement ?
 - Propriété : aujourd’hui le dépôt est sur le compte GitHub du propriétaire ; il veut que
   le site appartienne à sa cousine (Bo’Cocon), qui ne sait pas gérer la technique.
   Proposé : tout au nom de l’entreprise avec l’adresse bococon.contact@gmail.com (compte
