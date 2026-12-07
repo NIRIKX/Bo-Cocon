@@ -25,7 +25,8 @@
   essai raté) : **chaque push sur cette branche met le site en ligne** en 1 à 2 minutes
   (résultat sur GitHub : vérification « Workers Builds: bo-cocon » du commit).
   bococon.fr et www.bococon.fr ont été ajoutés dans le tableau de bord (Worker bo-cocon →
-  Domaines → « Ajouter un domaine »), pas dans wrangler.jsonc. Adresse de secours :
+  Domaines → « Ajouter un domaine »), pas dans wrangler.jsonc : ils restent branchés après
+  un push (vérifié par le propriétaire le 07/12/2026). Adresse de secours :
   https://bo-cocon.bococon-contact.workers.dev. Cloudflare enlève « .html » des adresses
   (/formules) : les liens en « formules.html » restent valables (redirection).
 - Le réseau de Claude n’ouvre ni bococon.fr ni workers.dev : vérifier en local
