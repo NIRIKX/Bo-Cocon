@@ -1,12 +1,10 @@
 #!/bin/sh
-# Bo'Cocon — préparation du site pour Cloudflare Pages.
+# Bo'Cocon — préparation du site pour Cloudflare (réglages : wrangler.jsonc).
 #
-# Réglages du projet Cloudflare Pages :
-#   Commande de construction : sh outils/construire.sh
-#   Répertoire de sortie     : dist
+# Commande de construction : sh outils/construire.sh  → dossier dist/
 #
 # On ne publie que les fichiers du site (les pages de la racine, css/, js/, assets/),
-# jamais app.py (Streamlit), pages/ (sources des pages), outils/, CLAUDE.md, README.md.
+# jamais pages/ (sources des pages), outils/, CLAUDE.md, README.md.
 set -e
 cd "$(dirname "$0")/.."
 

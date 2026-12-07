@@ -69,8 +69,6 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  /* le site est-il intégré dans Streamlit (iframe « srcdoc ») ? */
-  var embedded = location.protocol === "about:";
   /* « concept.html » vise-t-il la page en cours ? (« / », « /concept » et « /concept.html ») */
   function samePage(path) {
     if (!path) return true;
@@ -128,11 +126,10 @@
          même si la souris reste dessus */
       var item = link.closest(".nav__list > li");
       if (item && item.querySelector(".nav__sub")) item.classList.add("is-folded");
-      /* au clavier (Entrée), vers une partie de la page en cours : on continue depuis elle
-         (dans Streamlit, c'est l'aiguillage des pages plus bas qui s'en occupe) */
+      /* au clavier (Entrée), vers une partie de la page en cours : on continue depuis elle */
       var href = link.getAttribute("href") || "";
       var cut = href.indexOf("#");
-      if (e.detail === 0 && !embedded && cut !== -1 && href.length > cut + 1 &&
+      if (e.detail === 0 && cut !== -1 && href.length > cut + 1 &&
           samePage(href.slice(0, cut))) {
         focusSection(document.getElementById(href.slice(cut + 1)));
       }
@@ -173,100 +170,6 @@
       header.addEventListener("touchmove", holdPage, { passive: false });
       header.addEventListener("wheel", holdPage, { passive: false });
     }
-  }
-
-  /* ---------- Site intégré (iframe Streamlit) : aiguillage des pages ----------
-     app.py met toutes les pages dans le même document, chacune dans un bloc .st-page.
-     Un lien vers une autre page affiche son bloc ; un lien « #partie » fait défiler la
-     page nous-mêmes (un lien normal rechargerait la page Streamlit). On n'utilise pas
-     scrollIntoView(), qui ferait aussi défiler la page Streamlit autour du site. */
-  if (embedded) {
-    var stPages = [].slice.call(document.querySelectorAll(".st-page"));
-    var MENU = { index: "accueil", concept: "concept", formules: "formules", reserver: "commander", offrir: "commander", contact: "contact" };
-    var shownPage = function () {
-      var p = stPages.filter(function (x) { return !x.hidden; })[0];
-      return p ? p.getAttribute("data-page") : "index";
-    };
-    /* le menu souligne la page affichée */
-    var markNav = function (name) {
-      document.querySelectorAll("[data-nav]").forEach(function (a) {
-        if (a.getAttribute("data-nav") === MENU[name]) a.setAttribute("aria-current", "page");
-        else a.removeAttribute("aria-current");
-      });
-    };
-    var showPage = function (name) {
-      document.body.setAttribute("data-page", name);
-      stPages.forEach(function (p) {
-        p.hidden = p.getAttribute("data-page") !== name;
-        /* la nouvelle page apparaît en fondu : on voit bien qu'on a changé de page */
-        p.classList.toggle("is-entering", !p.hidden);
-      });
-      markNav(name);
-    };
-    /* ouverture directe d'une page (?page=reserver dans l'adresse Streamlit) */
-    markNav(shownPage());
-    stPages.forEach(function (p) {
-      p.addEventListener("animationend", function (e) {
-        if (e.target === p) p.classList.remove("is-entering");
-      });
-    });
-    /* E-mail (mailto:), téléphone (tel:) et liens vers un nouvel onglet : le cadre de
-       Streamlit n'a pas le droit de les ouvrir sur beaucoup de téléphones et de
-       navigateurs (on clique, rien ne se passe). On les ouvre donc depuis la page qui
-       contient le site (même adresse que le cadre, donc accessible). */
-    var hostDocument = function () {
-      try { if (window.top !== window && window.top.document.body) return window.top.document; } catch (err) { /* autre site */ }
-      try { if (window.parent !== window && window.parent.document.body) return window.parent.document; } catch (err) { /* autre site */ }
-      return null;
-    };
-    var openFromHost = function (url, newTab) {
-      var doc = hostDocument();
-      if (!doc) return false;
-      var a = doc.createElement("a");
-      a.href = url;
-      if (newTab) { a.target = "_blank"; a.rel = "noopener"; }
-      a.style.display = "none";
-      doc.body.appendChild(a);
-      a.click();
-      a.remove();
-      return true;
-    };
-    document.addEventListener("click", function (e) {
-      var link = e.target.closest("a[href]");
-      if (!link || e.defaultPrevented) return;
-      var href = link.getAttribute("href");
-      if (/^(mailto|tel):/i.test(href) || link.target === "_blank") {
-        if (openFromHost(link.href, link.target === "_blank")) e.preventDefault();
-        return;
-      }
-      /* « ./ », « formules.html », « reserver.html?formule=… », « concept.html#parcours », « #partie » */
-      var m = /^(?:\.\/)?(?:([\w-]+)\.html)?(\?[^#]*)?(#[\w-]*)?$/.exec(href);
-      if (!m) return;
-      var name = m[1] || (href.charAt(0) === "#" ? shownPage() : "index");
-      if (stPages.length && !stPages.some(function (p) { return p.getAttribute("data-page") === name; })) return;
-      e.preventDefault();
-      var changed = stPages.length > 0 && name !== shownPage();
-      /* nouvelle page : on la montre directement en haut (ou à la partie demandée), sans
-         glisser depuis l'endroit où l'on était sur la page d'avant */
-      if (changed) {
-        jumpTo(0);
-        showPage(name);
-      }
-      if (m[2]) prefillForms(new URLSearchParams(m[2].slice(1)));
-      var target = m[3] && m[3].length > 1 ? document.getElementById(m[3].slice(1)) : null;
-      var top = 0;
-      if (target) {
-        var offset = (parseFloat(getComputedStyle(root).scrollPaddingTop) || 0) +
-          (parseFloat(getComputedStyle(target).scrollMarginTop) || 0);
-        top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset);
-      }
-      if (changed) jumpTo(top);
-      else {
-        var smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        window.scrollTo({ top: top, behavior: smooth ? "smooth" : "auto" });
-      }
-      focusSection(target);
-    });
   }
 
   /* ---------- Formules : les bocaux se retournent ----------

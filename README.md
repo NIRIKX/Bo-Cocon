@@ -26,42 +26,36 @@ assets/               Logo d’origine détouré (fond transparent)
   monogramme-b.png    Monogramme « B » dans son arche
   b-seul.png          « B » seul (décor)
   favicon.png         Icône d’onglet
-app.py                Affichage du site sur Streamlit
-requirements.txt      Dépendances Streamlit
-.streamlit/config.toml  Thème Streamlit aux couleurs du site
+outils/construire.sh  Prépare le dossier dist/ (seulement les fichiers du site) pour Cloudflare
+wrangler.jsonc        Réglages du site sur Cloudflare
 ```
 
-## Publier sur Streamlit
+## Le site en ligne (Cloudflare)
 
-`app.py` assemble toutes les pages, `css/style.css` et `js/main.js` en un seul document et
-l’affiche en plein écran (l’interface Streamlit est masquée) ; les liens entre pages y
-restent dans le même document. Les modifications du site se font dans `pages/`, `css/` et
-`js/`, puis `python3 outils/generer_pages.py` refabrique les pages.
+Adresse : **https://bococon.fr** (et www.bococon.fr). Adresse de secours, gratuite :
+https://bo-cocon.bococon-contact.workers.dev.
 
-En local :
+- Le site est publié par **Cloudflare** (compte bococon.contact@gmail.com, projet « bo-cocon »
+  dans Workers & Pages), relié à ce dépôt GitHub.
+- Chaque modification poussée sur la branche `claude/great-cray-oy302g` est mise en ligne
+  toute seule en une ou deux minutes : Cloudflare lance `sh outils/construire.sh` (qui ne
+  garde que les fichiers du site dans `dist/`), puis `npx wrangler deploy` (réglages dans
+  `wrangler.jsonc`).
+- Le domaine **bococon.fr** est acheté chez **OVHcloud** (payé jusqu’en décembre 2029) ;
+  ses serveurs DNS sont ceux de Cloudflare.
 
-```
-pip install -r requirements.txt
-streamlit run app.py
-```
+Les modifications du site se font dans `pages/`, `css/` et `js/`, puis
+`python3 outils/generer_pages.py` refabrique les pages de la racine.
 
-En ligne (Streamlit Community Cloud, gratuit) :
-
-1. Se connecter sur https://share.streamlit.io avec son compte GitHub.
-2. « Create app » → « Deploy a public app from GitHub ».
-3. Dépôt `NIRIKX/Bo-Cocon`, branche `main`, fichier principal `app.py`.
-4. Choisir l’adresse (par exemple `bococon.streamlit.app`) puis « Deploy ».
-
-Chaque modification poussée sur la branche est ensuite mise en ligne automatiquement.
+Pour regarder le site sur son ordinateur : ouvrir `index.html`, ou lancer
+`python3 -m http.server` dans le dossier puis aller sur http://localhost:8000.
 
 ## Feuille de route
 
-1. **Construction** : on termine le site en le regardant sur Streamlit
-   (https://bo-cocon.streamlit.app, branche `claude/great-cray-oy302g`).
-2. **Mise en ligne définitive** : quand le site est fini, tout est regroupé sur `main`
-   et le site est publié sur **Cloudflare Pages** (gratuit, visites illimitées), avec `main`
-   comme version en ligne.
-3. **Domaine** : relier bococon.fr au site sur Cloudflare Pages.
+1. **Construction** : fait sur la branche `claude/great-cray-oy302g`, déjà en ligne sur
+   bococon.fr.
+2. **Quand le site est fini** : tout regrouper sur `main` et en faire la branche publiée.
+3. **Reste à recevoir** : les CGV et les infos des mentions légales.
 
 ## Intro d’ouverture
 

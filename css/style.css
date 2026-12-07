@@ -2176,11 +2176,6 @@ fieldset.field { container-type: inline-size; }
 }
 .footer__legal a:hover { color: var(--cream); text-decoration-color: currentColor; }
 
-/* Streamlit (toutes les pages dans le même document) : la page choisie arrive en fondu */
-.st-page.is-entering { animation: pageIn .35s ease both; }
-@keyframes pageIn { from { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .st-page.is-entering { animation: none; } }
-
 /* Pages CGV / politique de confidentialité */
 /* page courte : le pied de page reste en bas de l’écran */
 .legal-page { min-height: min(70vh, 640px); }

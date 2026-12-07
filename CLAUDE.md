@@ -4,66 +4,49 @@
 - Toujours répondre en français, simplement, sans jargon technique.
 - Dès que le propriétaire propose une idée ou une modification, la réaliser et la mettre
   en ligne directement (commit + push), sans attendre son feu vert.
-- Avant de pousser, vérifier le rendu (captures Playwright ordinateur + téléphone,
-  site seul et dans Streamlit).
+- Avant de pousser, vérifier le rendu (captures Playwright ordinateur + téléphone, en
+  local) : chaque push sur la branche de travail met aussitôt le site en ligne.
 
-## Plan de mise en ligne (décidé avec le propriétaire)
-1. **Pendant la construction** : le site est affiché sur Streamlit
-   (https://bo-cocon.streamlit.app), qui suit la branche de travail
-   `claude/great-cray-oy302g`. On y pousse toutes les modifications.
-2. **Quand le propriétaire dit que le site est fini** (pas encore : la cuisinière veut
-   peut-être ajouter des choses) : regrouper tout le travail sur la branche `main`, puis
-   l’aider à créer le site sur **Cloudflare Pages** (choisi à la place de Netlify le
-   24/10/2026 : visites illimitées, 500 mises à jour par mois, pas de risque de site coupé ;
-   le gratuit de Netlify, 300 crédits, coupe le site quand ils sont épuisés). Branche de
-   production : `main`.
-   Ne publier que les fichiers du site (les `*.html` de la racine, `css/`, `js/`,
-   `assets/`), pas `app.py`, `pages/`, `outils/`, `CLAUDE.md`, `README.md` : c’est ce que
-   fait `outils/construire.sh` (prêt depuis le 29/11/2026). Réglages Cloudflare Pages :
-   préréglage « Aucun », commande de construction `sh outils/construire.sh`, répertoire de
-   sortie `dist` (`dist/` est dans .gitignore). Proposé au propriétaire le 29/11/2026
-   (il préfère attendre : rien à faire tant qu’il ne le demande pas) :
-   créer le projet Cloudflare tout de suite (compte au nom de l’entreprise,
-   bococon.contact@gmail.com), avec pour l’instant la branche de travail
-   `claude/great-cray-oy302g` comme branche de production (`main` est en retard : ancienne
-   fusion PR #1) ; l’adresse gratuite bo-cocon.pages.dev remplacerait Streamlit. À la fin :
-   tout regrouper sur `main`, passer la branche de production sur `main` (la branche de
-   travail devient le brouillon, adresse d’aperçu), puis relier bococon.fr. Cloudflare Pages enlève « .html » des adresses (/formules) : les
-   liens en « formules.html » restent valables (redirection).
-   **Fait le 06/12/2026** (Streamlit ne s’ouvrait plus sur téléphone) : compte Cloudflare
-   « bococon.contact@gmail.com » ; dans le tableau de bord, Pages est devenu « legacy », le
-   site est donc un **Worker** avec des fichiers fixes : projet `bo-cocon` (Workers & Pages
-   → Create application → From Git repository → GitHub, accès au seul dépôt Bo-Cocon),
-   commande de construction `sh outils/construire.sh`, commande de déploiement
-   `npx wrangler deploy`, réglages dans `wrangler.jsonc` (`"name": "bo-cocon"`, dossier
-   `./dist`) ; branche de production réglée sur `claude/great-cray-oy302g` (Paramètres →
-   Construire → Branche de production ; « main » au départ, d’où un premier essai raté).
-   Chaque push sur cette branche met le site à jour.
-3. Ensuite : relier le domaine **bococon.fr** (celui de la carte de visite). Décidé avec le
-   propriétaire le 06/12/2026 : le domaine s’achète chez **OVHcloud** (environ 10 € TTC par
-   an ; au nom de l’entreprise, avec bococon.contact@gmail.com, renouvellement automatique,
-   sans les options d’hébergement ou d’e-mail proposées), le site va sur **Cloudflare
-   Pages** (en fait un Worker, voir plus haut). **bococon.fr acheté le 06/12/2026** chez
-   OVHcloud : 3 ans (18,70 € TTC, 1re année offerte ; renouvellement en décembre 2029 à
-   7,79 € HT/an), titulaire / administrateur / technique : Shannon Gaidoz (47 rue Vivienne,
-   75002 Paris, bococon.contact@gmail.com) ; options DNSSEC et e-mail Zimbra enlevées,
-   aucun hébergement ni DNS Anycast. Double authentification OVH pas encore activée (à
-   faire avec la cuisinière, SMS sur son téléphone). Adresse gratuite du site :
-   https://bo-cocon.bococon-contact.workers.dev (`"workers_dev": true` dans wrangler.jsonc ;
-   marche sur les téléphones, vérifié par le propriétaire le 06/12/2026). bococon.fr ajouté
-   dans Cloudflare (offre Free, aucun enregistrement DNS au départ) ; serveurs DNS chez OVH
-   remplacés le 06/12/2026 par **carlane.ns.cloudflare.com** et **yahir.ns.cloudflare.com**
-   (DNSSEC coupé chez OVH, protection contre le transfert gardée ; le premier essai n’avait
-   pas été enregistré, le second oui : « en cours d’activation »). Reste, quand Cloudflare
-   dit bococon.fr « actif » : Worker bo-cocon → Domaines → « Ajouter un domaine » →
-   bococon.fr, puis www.bococon.fr. Pour le domaine
-   nu sur Cloudflare Pages, la gestion du domaine (serveurs DNS) doit passer chez
-   Cloudflare : changer les serveurs DNS chez le vendeur du domaine (à demander au
-   propriétaire : où il a été acheté, identifiants). Vérifier avant qu’aucune adresse
-   e-mail n’utilise bococon.fr (l’adresse actuelle est un Gmail) ; garder les éventuels
-   enregistrements e-mail lors du transfert.
+## Le site en ligne (Cloudflare)
+- **En ligne sur https://bococon.fr** (et www.bococon.fr), branchés le 07/12/2026 (vérifié
+  par le propriétaire). Site sur Cloudflare depuis le 06/12/2026 ; Streamlit abandonné
+  (l’appli ne s’ouvrait plus sur les téléphones depuis le 04/12/2026) : app.py,
+  requirements.txt, .streamlit/ et le code du site « intégré » (js/main.js, `.st-page`)
+  enlevés le 07/12/2026 (Netlify écarté le 24/10/2026 : son offre gratuite coupe le site
+  quand ses crédits sont épuisés).
+- Hébergement : compte Cloudflare « bococon.contact@gmail.com ». Pages étant « legacy » dans
+  le tableau de bord, le site est un **Worker** avec des fichiers fixes : projet `bo-cocon`
+  (Workers & Pages → Create application → From Git repository → GitHub, accès au seul dépôt
+  Bo-Cocon). Commande de construction `sh outils/construire.sh` (ne garde que les `*.html`
+  de la racine, `css/`, `js/`, `assets/`, dans `dist/`, qui est dans .gitignore), commande
+  de déploiement `npx wrangler deploy`, réglages dans `wrangler.jsonc` (`"name":
+  "bo-cocon"`, dossier `./dist`, `"workers_dev": true`). Branche de production :
+  `claude/great-cray-oy302g` (Paramètres → Construire ; « main » au départ, d’où un premier
+  essai raté) : **chaque push sur cette branche met le site en ligne** en 1 à 2 minutes
+  (résultat sur GitHub : vérification « Workers Builds: bo-cocon » du commit).
+  bococon.fr et www.bococon.fr ont été ajoutés dans le tableau de bord (Worker bo-cocon →
+  Domaines → « Ajouter un domaine »), pas dans wrangler.jsonc. Adresse de secours :
+  https://bo-cocon.bococon-contact.workers.dev. Cloudflare enlève « .html » des adresses
+  (/formules) : les liens en « formules.html » restent valables (redirection).
+- Le réseau de Claude n’ouvre ni bococon.fr ni workers.dev : vérifier en local
+  (Playwright), et demander au propriétaire une capture de son téléphone si besoin.
+- Domaine **bococon.fr** acheté le 06/12/2026 chez **OVHcloud** : 3 ans (18,70 € TTC, 1re
+  année offerte ; renouvellement en décembre 2029 à 7,79 € HT/an), titulaire /
+  administrateur / technique : Shannon Gaidoz (47 rue Vivienne, 75002 Paris,
+  bococon.contact@gmail.com) ; options DNSSEC et e-mail Zimbra enlevées, aucun hébergement
+  ni DNS Anycast, pas d’adresse e-mail en bococon.fr (l’adresse est un Gmail). Serveurs DNS
+  chez OVH : **carlane.ns.cloudflare.com** et **yahir.ns.cloudflare.com** (zone Cloudflare
+  « active », offre Free ; DNSSEC coupé chez OVH, protection contre le transfert gardée).
+- Reste à faire avec la cuisinière : double authentification sur OVH et Cloudflare (sur son
+  téléphone), noter ses identifiants (Gmail, OVH, Cloudflare), vérifier chez OVH le
+  renouvellement automatique. Plus tard, si le propriétaire le veut : signaler le site à
+  Google (Search Console) pour qu’il apparaisse plus vite dans les recherches.
+- **Quand le propriétaire dit que le site est fini** (pas encore : la cuisinière veut
+  peut-être ajouter des choses) : tout regrouper sur `main` (en retard : ancienne fusion
+  PR #1) et en faire la branche de production (la branche de travail devient alors un
+  brouillon, avec son adresse d’aperçu).
 
-## À faire avant la mise en ligne (à la fin, avec le propriétaire)
+## À faire pour finir (avec le propriétaire)
 - Infos de l’entreprise (données par la cuisinière dans sa politique de confidentialité,
   22/11/2026) : Entreprise Individuelle (EI) Shannon Gaidoz, nom commercial BO’COCON,
   SIREN 131 507 774, adresse postale 47 rue de Vivienne, 75002 Paris.
@@ -72,23 +55,19 @@
   (Cormorant Garamond 400/500/600 + italique 400/500, Jost 300/400/500/600 ; licence libre
   SIL OFL, fichiers LICENCE-*.txt) sont rangées dans `assets/fonts/` (`@font-face` en tête
   de css/style.css, lettres « latin » et « latin-ext ») au lieu de Google Fonts (accord du
-  propriétaire, 22/11/2026). app.py les intègre dans la page Streamlit (seulement
-  « latin », pour alléger). Ne pas remettre de lien vers Google Fonts.
+  propriétaire, 22/11/2026). Ne pas remettre de lien vers Google Fonts.
 - Mentions légales (obligatoires pour un site professionnel) : la cuisinière a fait ses
   démarches (INPI) ; SIREN et adresse reçus (voir plus haut) ; attendre son SIRET (et, si elle en a un, son numéro de déclaration
   Services à la Personne), son nom ou celui de l’entreprise, une adresse (ou domiciliation),
   et les coordonnées de l’hébergeur (Cloudflare). Rien à inventer : demander chaque info.
-- Nom de domaine bococon.fr : pas encore réservé par le propriétaire ; la cuisinière est
-  peut-être en train de le faire. Le site peut d’abord tourner sur l’adresse gratuite
-  `*.pages.dev`, le domaine se branche ensuite.
 - Propriété : aujourd’hui le dépôt est sur le compte GitHub du propriétaire ; il veut que
   le site appartienne à sa cousine (Bo’Cocon), qui ne sait pas gérer la technique.
   Proposé : tout au nom de l’entreprise avec l’adresse bococon.contact@gmail.com (compte
   chez le vendeur du domaine, compte Cloudflare, organisation GitHub « Bo’Cocon » dont elle
   et lui sont tous deux propriétaires, dépôt transféré dedans), plus une petite fiche pour
   elle (identifiants, renouvellement du domaine). À décider avec eux à la fin ; après un
-  transfert du dépôt, il faudra redonner l’accès à Claude et mettre à jour Streamlit.
-- Vérifier une dernière fois le site sur Cloudflare Pages après la mise en ligne.
+  transfert du dépôt, il faudra redonner l’accès à Claude et relier de nouveau le dépôt
+  au projet Cloudflare.
 
 ## Repères techniques
 - Site statique à plusieurs pages (demande de la cuisinière, 21/11/2026 : « moins de trop
@@ -108,20 +87,10 @@
   menu) ou `pages/_gabarit.html` (tout ce qui est commun : en-tête, menu, ouverture, pied
   de page), puis lancer `python3 outils/generer_pages.py` (vérifier :
   `python3 outils/generer_pages.py --verifier`). Le menu marque la page en cours
-  (`data-nav` → `aria-current="page"`) ; `<body data-page="<nom>">` (aussi mis à jour dans
-  Streamlit par js/main.js et app.py).
+  (`data-nav` → `aria-current="page"`) ; `<body data-page="<nom>">`.
 - Choix transmis d’une page à l’autre par l’adresse : bouton « Réserver » au dos d’un bocal
   → `reserver.html?formule=…` (ou `?complement=…` pour Douces énergies / Les courses) ;
   « C’est pour offrir » → `offrir.html?formule=…&extras=…` (js/main.js : `prefill`).
-- `app.py` n’existe que pour Streamlit : il met toutes les pages dans un seul document
-  (iframe `srcdoc`), chacune dans un bloc `.st-page` ; js/main.js affiche la page demandée
-  (`location.protocol === "about:"`, aiguillage des liens « x.html », « x.html#partie »,
-  « ?formule=… »). `?page=formules` dans l’adresse Streamlit ouvre directement une page.
-  Attention : les ids doivent rester uniques sur l’ensemble des pages. En changeant de
-  page, on va tout de suite en haut (`jumpTo`, `behavior: "instant"`) : avec le défilement
-  doux, la nouvelle page apparaissait d’abord en bas puis remontait (signalé par le
-  propriétaire). Changer `style.scrollBehavior` ne suffit pas dans Chrome. La page
-  choisie arrive en fondu (`.st-page.is-entering`).
 - Prix des formules (repris des maquettes du propriétaire) : Douces énergies 60 €,
   Première lueur 180 €, Semaine allégée 250 €, Cocon mois d’or 900 € — moitié prix après
   crédit d’impôt immédiat. Sur les bocaux, « À PARTIR DE … € » (prix avant crédit d’impôt, texte en arc
@@ -216,12 +185,6 @@
   « … servent à préparer la carte cadeau. », plus un lien « Politique de confidentialité ».
   Styles de formulaire partagés :
   `.field`, `.field-row`, `.chips`, `.chip`.
-- E-mail et téléphone dans Streamlit : « rien ne se passe » quand on cliquait (signalé le
-  22/11/2026, téléphone et ordinateur) : le cadre de Streamlit n’a pas le droit d’ouvrir
-  la messagerie. Correction (js/main.js, `openFromHost`) : les liens `mailto:`, `tel:` et
-  « nouvel onglet » sont ouverts depuis la page qui contient le site (window.top, sinon
-  window.parent, même adresse que le cadre). Tests : la demande `mailto:` doit partir de
-  la page, pas du cadre `about:srcdoc`.
 - Barre du haut (`.site-header`) : couleur crème « comme avant » (transparente en haut de
   page, crème une fois défilé ; le propriétaire n’a pas voulu de taupe ni d’autre couleur)
   et un fin trait dessous, toujours visible, pour la séparer de la page (accueil compris).
@@ -232,17 +195,6 @@
   (`touchmove` / `wheel` sur l’en-tête). Le body utilise `overflow-x: clip`.
   Tests Playwright : toucher avec `touchscreen.tap(x, y)` (`locator.tap()` fait défiler la
   page tout seul) et faire défiler au doigt avec `Input.dispatchTouchEvent` (CDP).
-- Version de Streamlit bloquée sous 1.69 (`requirements.txt` : `streamlit>=1.36,<1.69`,
-  05/12/2026) : depuis 1.68, Streamlit annonce la suppression de `components.html` (à
-  remplacer par `st.iframe`, qui ne crée pas le même cadre : js/main.js et `openFromHost`
-  seraient à revérifier). Testé avec 1.68.0 (tous les parcours, ordinateur et téléphone).
-  Depuis le 04/12/2026 au soir, l’appli Streamlit ne s’ouvre plus (Samsung : page
-  Streamlit « l’appli n’existe pas » ; iPhone : rond qui tourne sans fin) alors que le site
-  marche en local : panne côté Streamlit (seul le compte qui a créé l’appli peut la
-  réparer). Proposé le 06/12/2026 : passer sur Cloudflare Pages sans attendre le domaine.
-- Streamlit ne se met pas toujours à jour tout seul après un push : si le propriétaire voit
-  encore l’ancienne version, lui faire relancer l’appli (share.streamlit.io → ⋮ à côté de
-  l’appli → « Reboot »), puis fermer et rouvrir l’onglet.
 - « Mon parcours » (frise chronologique sans logo, de gauche à droite ; de haut en bas sous
   760 px ; texte donné par le propriétaire, au « je ») : « Mes études » — Diplômée en
   hôtellerie-restauration ; « Expérience » — 10 ans de métier en restauration (mots de la
