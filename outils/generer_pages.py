@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / "pages"
 # ordre des pages
-ORDRE = ["index", "concept", "formules", "reserver", "offrir", "contact", "cgv", "confidentialite"]
+ORDRE = ["index", "concept", "formules", "reserver", "offrir", "contact", "mentions-legales", "cgv", "confidentialite"]
 BANNIERE = ("<!-- Page fabriquée par outils/generer_pages.py à partir de pages/{nom}.html "
             "et pages/_gabarit.html : ne pas la modifier ici. -->\n")
 

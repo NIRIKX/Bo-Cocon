@@ -61,10 +61,29 @@
   SIL OFL, fichiers LICENCE-*.txt) sont rangées dans `assets/fonts/` (`@font-face` en tête
   de css/style.css, lettres « latin » et « latin-ext ») au lieu de Google Fonts (accord du
   propriétaire, 22/11/2026). Ne pas remettre de lien vers Google Fonts.
-- Mentions légales (obligatoires pour un site professionnel) : la cuisinière a fait ses
-  démarches (INPI) ; SIREN et adresse reçus (voir plus haut) ; attendre son SIRET (et, si elle en a un, son numéro de déclaration
-  Services à la Personne), son nom ou celui de l’entreprise, une adresse (ou domiciliation),
-  et les coordonnées de l’hébergeur (Cloudflare). Rien à inventer : demander chaque info.
+- Mentions légales et CGV : **reçues le 07/12/2026** (voir « Bas de page » plus bas) :
+  SIRET 131 507 774 00019, TVA FR 84 131 507 774 (franchise en base, art. 293 B du CGI),
+  RNE, médiateur SMP. Toujours pas de numéro de déclaration Services à la Personne (si
+  elle en a un, l’ajouter). Points envoyés au propriétaire pour confirmation (07/12/2026) :
+  dans les CGV, « payables par [Virement bancaire / CESU préfinancé] » (crochets de modèle)
+  écrit « par virement bancaire ou CESU préfinancé » ; e-mail des mentions légales =
+  shannon.gaidoz@gmail.com (le reste du site : bococon.contact@gmail.com) ; hébergeur
+  donné par elle = CLOUDFLARE SAS FRANCE (6 place de la Madeleine, 75008 Paris, 01 73 01 52
+  44), alors que le contrat Cloudflare (compte gratuit) est passé avec Cloudflare, Inc.
+  (101 Townsend Street, San Francisco, CA 94107, États-Unis, +1 (650) 319-8930). Rien à
+  inventer : ne changer qu’avec son accord.
+- Logo « Services à la personne » (donné par la cuisinière le 07/12/2026, obligatoire pour
+  un organisme déclaré, « sans gâcher le site ») : `assets/logo-services-a-la-personne.jpg`
+  (recadré, couleurs d’origine), en petit dans une carte blanche `.sap-logo` : bas de page
+  de toutes les pages (`.footer__sap`, sous l’accroche), accueil à droite de la ligne « 50 %
+  … crédit d’impôt immédiat » (`.hero__sap`, 56 px, 46 sur téléphone, 40 sous 380 px où
+  le texte passe sur 3 lignes sans `<br>`), carte « Transparence légale et confiance » de
+  Mes engagements (`.pledge__sap`).
+- Idée de la cuisinière (07/12/2026), pas encore faite : une carte cadeau numérique, envoyée
+  par elle au client une fois le paiement reçu, avec un numéro de carte pour savoir à quelle
+  commande elle correspond. Proposé au propriétaire : un numéro mis tout seul dans l’e-mail
+  de commande d’Offrir, et une page à part pour fabriquer la carte (à télécharger ou
+  imprimer) ; attendre sa réponse sur la façon de faire.
 - Propriété : aujourd’hui le dépôt est sur le compte GitHub du propriétaire ; il veut que
   le site appartienne à sa cousine (Bo’Cocon), qui ne sait pas gérer la technique.
   Proposé : tout au nom de l’entreprise avec l’adresse bococon.contact@gmail.com (compte
@@ -80,12 +99,13 @@
   héros** — titre « Un cocon de douceur… », texte, boutons, 50 %, arche « B » — sur un seul
   écran, sans rien à faire défiler ; le reste passe par les onglets du haut (demande de la
   cuisinière, 21/11/2026). Sur l’accueil, le pied de page se réduit à sa dernière ligne
-  (© · CGV · confidentialité) ; sur téléphone l’arche « B » passe en petit au-dessus du
+  (© · Mentions légales · CGV · confidentialité ; sous 560 px de large, sur deux lignes
+  centrées, `--foot-h: 58px`) ; sur téléphone l’arche « B » passe en petit au-dessus du
   titre, avec la petite marmite qui tourne (`.badge`) à sa gauche (à garder : la cuisinière
   l’a réclamée), et disparaît sous 600 px de haut. Règles `body[data-page="index"]` dans
   css/style.css ; vérifié sans défilement de 1920×1080 à l’iPhone SE), `concept.html` (concept, parcours, déroulé,
   engagements), `formules.html` (bocaux, option bocaux, crédit d’impôt), `reserver.html`,
-  `offrir.html`, `contact.html`, `cgv.html`, `confidentialite.html` ; `css/style.css`,
+  `offrir.html`, `contact.html`, `mentions-legales.html`, `cgv.html`, `confidentialite.html` ; `css/style.css`,
   `js/main.js`, `assets/`.
 - **Les pages de la racine sont fabriquées** : ne jamais les modifier directement.
   Modifier `pages/<nom>.html` (contenu de la page, avec en tête titre / description /
@@ -207,16 +227,19 @@
   une entreprise qui lui corresponde : Bo’Cocon. Rien d’autre à inventer (pas de prénom,
   pas de lieu).
 - Bas de page : à droite, à la place de la phrase sur le crédit d’impôt (demande de la
-  cuisinière), deux liens discrets « CGV · Politique de confidentialité » (`.footer__legal`)
-  vers les pages `cgv.html` et `confidentialite.html` (`.legal-page`). Politique de
-  confidentialité : texte RGPD donné par la cuisinière le 22/11/2026, mis tel quel
-  (7 parties, styles `.legal-page__body h2 / ul / .legal-page__aim`) ; CGV pas encore
-  reçues (message « bientôt disponibles »). Bas de page resserré à la demande de
-  la cuisinière (22/11/2026) : moins de marges, « Navigation » sur deux colonnes
-  (`.footer__list--nav`) ; sur l’accueil, la barre fait 46 px (50 sur téléphone, 62 sous
-  380 px de large, sur deux lignes). Une partie des CGV est
-  prête chez elle ; l’autre attend les infos de l’hébergeur (Cloudflare, Inc., 101
-  Townsend Street, San Francisco, CA 94107, États-Unis, +1 (650) 319-8930).
+  cuisinière), trois liens discrets « Mentions légales · CGV · Politique de
+  confidentialité » (`.footer__legal` ; sous 380 px, « Confidentialité » seul :
+  `.footer__long` / `.footer__short`) vers les pages `mentions-legales.html`, `cgv.html` et
+  `confidentialite.html` (`.legal-page`, avec en bas « Voir aussi » vers les deux autres :
+  `.legal-page__see`). Politique de confidentialité : texte RGPD donné par la cuisinière le
+  22/11/2026, mis tel quel (7 parties, styles `.legal-page__body h2 / ul /
+  .legal-page__aim`). Mentions légales et CGV : un seul document « Mentions légales et
+  Conditions Générales de Vente (CGV) » donné par elle le 07/12/2026, mis tel quel
+  (partie 1 → `mentions-legales.html`, 4 rubriques ; partie 2 → `cgv.html`, articles 1 à 9),
+  avec seulement de petites corrections (espaces, accents, « règlement », « nets »).
+  Bas de page resserré à la demande de la cuisinière (22/11/2026) : moins de marges,
+  « Navigation » sur deux colonnes (`.footer__list--nav`) ; sur l’accueil, la barre fait
+  46 px (50 sur tablette, 58 sous 560 px de large, sur deux lignes).
 - Ouverture (intro) : les battants au « B » s’ouvrent (à garder absolument : le propriétaire
   y tient), puis le Pic Saint-Loup et la Vaunage au trait (soleil, 9 villages, « Du Pic
   Saint-Loup » / « à la Vaunage »). Accélérée à sa demande : environ 5,5 s au lieu de 7,2 s.

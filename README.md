@@ -14,8 +14,9 @@ formules.html         Les bocaux, l’option bocaux, le crédit d’impôt
 reserver.html         Demande de réservation
 offrir.html           Carte cadeau
 contact.html          Contact
-cgv.html              Conditions générales de vente (texte à venir)
-confidentialite.html  Politique de confidentialité (texte à venir)
+mentions-legales.html Mentions légales (texte de la cuisinière)
+cgv.html              Conditions générales de vente (texte de la cuisinière)
+confidentialite.html  Politique de confidentialité (texte de la cuisinière)
 pages/                Contenu de chaque page + _gabarit.html (en-tête, menu, pied de page communs)
 outils/generer_pages.py  Fabrique les pages de la racine à partir de pages/
 css/style.css         Styles : palette, typographies, animations, responsive
@@ -76,7 +77,9 @@ lorsque l’on revient sur l’accueil depuis une autre page du site.
   clair), Mes engagements (la charte de la cuisinière, en 4 cartes).
 - Formules : les 5 bocaux, l’option bocaux, le bandeau crédit d’impôt.
 - Réserver, Offrir, Contact : chacun sa page.
-- CGV et politique de confidentialité : liens discrets en bas de chaque page.
+- Mentions légales, CGV et politique de confidentialité : liens discrets en bas de chaque page.
+- Logo « Services à la personne » (obligatoire) : en petit, en bas de chaque page, sur
+  l’accueil à côté du « 50 % » et dans « Mes engagements ».
 
 Menu du haut et pied de page : Accueil, Le concept, Formules, Réserver, Offrir, Contact.
 Le menu a aussi des sous-parties : Mon parcours, Le déroulé et Mes engagements sous Le concept, L’option
