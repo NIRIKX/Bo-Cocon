@@ -63,14 +63,11 @@
   propriétaire, 22/11/2026). Ne pas remettre de lien vers Google Fonts.
 - Mentions légales et CGV : **reçues le 07/12/2026** (voir « Bas de page » plus bas) :
   SIRET 131 507 774 00019, TVA FR 84 131 507 774 (franchise en base, art. 293 B du CGI),
-  RNE, médiateur SMP. Toujours pas de numéro de déclaration Services à la Personne (si
-  elle en a un, l’ajouter). Points envoyés au propriétaire pour confirmation (07/12/2026) :
-  dans les CGV, « payables par [Virement bancaire / CESU préfinancé] » (crochets de modèle)
-  écrit « par virement bancaire ou CESU préfinancé » ; e-mail des mentions légales =
-  shannon.gaidoz@gmail.com (le reste du site : bococon.contact@gmail.com) ; hébergeur
-  donné par elle = CLOUDFLARE SAS FRANCE (6 place de la Madeleine, 75008 Paris, 01 73 01 52
-  44), alors que le contrat Cloudflare (compte gratuit) est passé avec Cloudflare, Inc.
-  (101 Townsend Street, San Francisco, CA 94107, États-Unis, +1 (650) 319-8930). Rien à
+  RNE, déclaration Services à la Personne n° SAP 131507774, médiateur SMP. Corrigé avec
+  son accord le même soir : paiement « par virement bancaire ou CESU préfinancé » (son
+  texte avait des crochets de modèle), e-mail bococon.contact@gmail.com (elle avait mis
+  son adresse perso), hébergeur Cloudflare, Inc. (101 Townsend Street, San Francisco, CA
+  94107, États-Unis, +1 (650) 319-8930) au lieu de Cloudflare SAS France. Rien à
   inventer : ne changer qu’avec son accord.
 - Logo « Services à la personne » (donné par la cuisinière le 07/12/2026, obligatoire pour
   un organisme déclaré, « sans gâcher le site ») : `assets/logo-services-a-la-personne.jpg`
