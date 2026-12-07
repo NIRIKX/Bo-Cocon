@@ -17,6 +17,7 @@ contact.html          Contact
 mentions-legales.html Mentions légales (texte de la cuisinière)
 cgv.html              Conditions générales de vente (texte de la cuisinière)
 confidentialite.html  Politique de confidentialité (texte de la cuisinière)
+carte-cadeau.html     Page privée de Bo’Cocon pour préparer la carte cadeau (avec un code)
 pages/                Contenu de chaque page + _gabarit.html (en-tête, menu, pied de page communs)
 outils/generer_pages.py  Fabrique les pages de la racine à partir de pages/
 css/style.css         Styles : palette, typographies, animations, responsive
@@ -113,6 +114,11 @@ la personne, le sien et un petit mot. La carte s’affiche en direct, puis le bo
 « Commander la carte cadeau » ouvre la messagerie avec la demande déjà écrite, envoyée à
 bococon.contact@gmail.com. Il n’y a pas de paiement en ligne : Bo’Cocon recontacte la
 personne pour finaliser.
+
+Chaque demande reçoit un numéro de carte (par exemple BC-2612-4821), écrit dans l’e-mail.
+En bas de l’e-mail, un lien réservé à Bo’Cocon ouvre la page `carte-cadeau.html` (protégée
+par un petit code, non écrit ici) avec la commande déjà remplie : une fois le paiement reçu,
+on vérifie, puis on envoie la carte en image (WhatsApp, e-mail…) ou on la télécharge.
 
 ## Palette
 

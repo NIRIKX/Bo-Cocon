@@ -11,6 +11,8 @@ Début d'un fichier de pages/ (en commentaire) :
     titre: …         (balise <title>)
     description: …   (description pour les moteurs de recherche)
     menu: formules   (lien du menu marqué comme page en cours ; vide pour aucun)
+    prive: oui       (facultatif : page de travail de Bo'Cocon, cachée aux moteurs de
+                      recherche et sans l'ouverture animée)
 """
 
 import re
@@ -20,7 +22,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / "pages"
 # ordre des pages
-ORDRE = ["index", "concept", "formules", "reserver", "offrir", "contact", "mentions-legales", "cgv", "confidentialite"]
+ORDRE = ["index", "concept", "formules", "reserver", "offrir", "contact", "mentions-legales", "cgv", "confidentialite",
+         "carte-cadeau"]
 BANNIERE = ("<!-- Page fabriquée par outils/generer_pages.py à partir de pages/{nom}.html "
             "et pages/_gabarit.html : ne pas la modifier ici. -->\n")
 
@@ -45,6 +48,14 @@ def fabriquer(nom: str, gabarit: str) -> str:
         html, n = re.subn(rf'data-nav="{menu}"', f'data-nav="{menu}" aria-current="page"', html)
         if not n:
             raise SystemExit(f"pages/{nom}.html : menu « {menu} » introuvable dans le gabarit")
+    if infos.get("prive", "").strip() == "oui":
+        for old, new in (('  <meta name="theme-color"',
+                          '  <meta name="robots" content="noindex, nofollow">\n  <meta name="theme-color"'),
+                         ('if (!internal) d.classList.add("intro-on");',
+                          '/* page de travail : pas d\'ouverture animée */')):
+            if html.count(old) != 1:
+                raise SystemExit(f"pages/{nom}.html : « {old} » introuvable dans le gabarit")
+            html = html.replace(old, new)
     return html.replace("<!doctype html>\n", "<!doctype html>\n" + BANNIERE.format(nom=nom), 1)
 
 

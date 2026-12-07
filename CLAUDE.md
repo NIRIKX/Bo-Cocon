@@ -76,11 +76,20 @@
   … crédit d’impôt immédiat » (`.hero__sap`, 56 px, 46 sur téléphone, 40 sous 380 px où
   le texte passe sur 3 lignes sans `<br>`), carte « Transparence légale et confiance » de
   Mes engagements (`.pledge__sap`).
-- Idée de la cuisinière (07/12/2026), pas encore faite : une carte cadeau numérique, envoyée
-  par elle au client une fois le paiement reçu, avec un numéro de carte pour savoir à quelle
-  commande elle correspond. Proposé au propriétaire : un numéro mis tout seul dans l’e-mail
-  de commande d’Offrir, et une page à part pour fabriquer la carte (à télécharger ou
-  imprimer) ; attendre sa réponse sur la façon de faire.
+- Carte cadeau numérique (idée de la cuisinière, faite le 07/12/2026 avec l’accord des
+  deux) : chaque commande d’Offrir reçoit un numéro `BC-AAMM-NNNN` (`newCardNumber`,
+  js/main.js), écrit dans l’e-mail et dans son objet. En bas de l’e-mail, un lien
+  « Réservé à Bo’Cocon » ouvre la page privée `carte-cadeau.html` (en-tête `prive: oui` :
+  pas d’ouverture animée, `noindex`, pas dans le menu) avec la commande déjà remplie (les
+  infos passent après le `#` de l’adresse, jamais envoyées au serveur). Petit cadenas : un
+  code à 4 chiffres, donné au propriétaire et à la cuisinière (tous deux y ont accès), **jamais
+  écrit dans le dépôt** (seulement son empreinte SHA-256 de « bococon: » + code, `CODE` dans
+  js/main.js ; pour le changer, remplacer l’empreinte). Ce n’est pas une vraie sécurité :
+  la vraie garantie est le numéro, vérifié à la réservation. Une fois le paiement reçu, elle
+  vérifie les infos, la carte se dessine (`canvas` 1600×1000, arche « B », couleurs du site)
+  et elle l’envoie (« Envoyer la carte » = partage du téléphone, WhatsApp, e-mail…) ou la
+  télécharge en image (PNG). Date de validité facultative. Étape 3 d’Offrir changée en
+  conséquence. Styles `.atelier…` dans css/style.css.
 - Propriété : aujourd’hui le dépôt est sur le compte GitHub du propriétaire ; il veut que
   le site appartienne à sa cousine (Bo’Cocon), qui ne sait pas gérer la technique.
   Proposé : tout au nom de l’entreprise avec l’adresse bococon.contact@gmail.com (compte
@@ -102,7 +111,8 @@
   l’a réclamée), et disparaît sous 600 px de haut. Règles `body[data-page="index"]` dans
   css/style.css ; vérifié sans défilement de 1920×1080 à l’iPhone SE), `concept.html` (concept, parcours, déroulé,
   engagements), `formules.html` (bocaux, option bocaux, crédit d’impôt), `reserver.html`,
-  `offrir.html`, `contact.html`, `mentions-legales.html`, `cgv.html`, `confidentialite.html` ; `css/style.css`,
+  `offrir.html`, `contact.html`, `mentions-legales.html`, `cgv.html`, `confidentialite.html`,
+  `carte-cadeau.html` (page privée, voir « Carte cadeau numérique ») ; `css/style.css`,
   `js/main.js`, `assets/`.
 - **Les pages de la racine sont fabriquées** : ne jamais les modifier directement.
   Modifier `pages/<nom>.html` (contenu de la page, avec en tête titre / description /

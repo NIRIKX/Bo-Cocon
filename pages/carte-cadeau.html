@@ -1,0 +1,83 @@
+<!--
+titre: Préparer une carte cadeau — Bo’Cocon
+description: Espace réservé à Bo’Cocon pour préparer les cartes cadeaux.
+menu:
+prive: oui
+-->
+    <!-- ===================== Atelier de la carte cadeau (idée de la cuisinière, 07/12/2026) =====================
+         Page de travail de Bo’Cocon, absente du menu : elle s’ouvre avec le lien de l’e-mail de
+         commande (onglet Offrir) ou à l’adresse bococon.fr/carte-cadeau, avec un code. -->
+    <section class="section atelier" id="atelier" aria-labelledby="atelier-title">
+      <div class="container">
+        <p class="kicker">Espace Bo’Cocon</p>
+        <h1 class="section-title" id="atelier-title">Préparer une <em>carte cadeau</em></h1>
+
+        <form class="atelier__lock" id="atelier-lock" novalidate>
+          <p>Cette page est réservée à Bo’Cocon. Entrez le code pour préparer la carte.</p>
+          <label class="field">
+            <span>Code</span>
+            <input type="password" name="code" inputmode="numeric" autocomplete="off" maxlength="12">
+          </label>
+          <button class="btn btn--primary" type="submit">Ouvrir</button>
+          <p class="atelier__error" role="alert" hidden></p>
+        </form>
+
+        <div class="atelier__work" id="atelier-work" hidden>
+          <ol class="atelier__steps">
+            <li><span>1</span>Attendez d’avoir reçu le paiement.</li>
+            <li><span>2</span>Vérifiez les informations : elles viennent de l’e-mail de commande.</li>
+            <li><span>3</span>Envoyez la carte au client (ou téléchargez l’image). Gardez le numéro&nbsp;: on vous le donnera pour réserver.</li>
+          </ol>
+
+          <div class="atelier__grid">
+            <form class="atelier__form" id="atelier-form" novalidate>
+              <label class="field">
+                <span>Numéro de la carte</span>
+                <input type="text" name="n" maxlength="20" autocomplete="off" spellcheck="false">
+              </label>
+              <label class="field">
+                <span>Formule</span>
+                <select name="formule">
+                  <option value="">—</option>
+                  <option>Première lueur</option>
+                  <option>Semaine allégée</option>
+                  <option>Cocon mois d’or</option>
+                </select>
+              </label>
+              <fieldset class="field">
+                <legend>En plus</legend>
+                <label class="atelier__check"><input type="checkbox" name="extras" value="Douces énergies"> Douces énergies</label>
+                <label class="atelier__check"><input type="checkbox" name="extras" value="Les courses"> Les courses</label>
+              </fieldset>
+              <div class="field-row">
+                <label class="field">
+                  <span>Pour</span>
+                  <input type="text" name="pour" maxlength="40" autocomplete="off">
+                </label>
+                <label class="field">
+                  <span>De la part de</span>
+                  <input type="text" name="de" maxlength="40" autocomplete="off">
+                </label>
+              </div>
+              <label class="field">
+                <span>Petit mot</span>
+                <textarea name="mot" rows="3" maxlength="140"></textarea>
+              </label>
+              <label class="field">
+                <span>Valable jusqu’au (facultatif)</span>
+                <input type="date" name="valable">
+              </label>
+            </form>
+
+            <div class="atelier__result">
+              <canvas class="atelier__card" id="atelier-card" width="1600" height="1000" role="img" aria-label="Aperçu de la carte cadeau"></canvas>
+              <div class="atelier__actions">
+                <button class="btn btn--primary" type="button" id="atelier-share" hidden>Envoyer la carte</button>
+                <a class="btn btn--ghost" id="atelier-download" href="#" download="carte-cadeau-bococon.png">Télécharger l’image</a>
+              </div>
+              <p class="form-note">« Envoyer la carte » ouvre WhatsApp, Messages, e-mail… comme pour une photo. L’image téléchargée peut aussi être jointe à un e-mail ou imprimée.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>

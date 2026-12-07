@@ -377,9 +377,31 @@
   }
 
   /* ---------- Offrir : aperçu de la carte cadeau et e-mail prérempli ---------- */
+  /* Numéro de carte cadeau : BC-AAMM-NNNN (année, mois, 4 chiffres au hasard) */
+  function newCardNumber() {
+    var d = new Date(), n = 1000 + Math.floor(Math.random() * 9000);
+    try { var r = new Uint32Array(1); crypto.getRandomValues(r); n = 1000 + r[0] % 9000; } catch (err) { /* Math.random suffit */ }
+    return "BC-" + String(d.getFullYear()).slice(2) + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + n;
+  }
+
   var giftForm = document.getElementById("gift-form");
   if (giftForm) {
     var giftOrder = document.getElementById("gift-order");
+    var giftNumber = newCardNumber();   /* le même tant que la page reste ouverte */
+    /* lien vers la page qui fabrique la carte (carte-cadeau.html), avec les choix dans la
+       partie « # » de l'adresse : elle n'est jamais envoyée au serveur. Sur Cloudflare, les
+       adresses n'ont pas de « .html » (/offrir) : on fait pareil (/carte-cadeau). */
+    var atelierLink = function (v, extras) {
+      var q = new URLSearchParams();
+      q.set("n", giftNumber);
+      if (v.formule) q.set("formule", v.formule);
+      if (extras.length) q.set("extras", extras.join(","));
+      if (v.to) q.set("pour", v.to);
+      if (v.from) q.set("de", v.from);
+      if (v.msg) q.set("mot", v.msg);
+      var page = /\.html$/.test(location.pathname) ? "carte-cadeau.html" : "carte-cadeau";
+      return new URL(page, location.href).href + "#" + q.toString();
+    };
     var giftExtraLine = document.querySelector("[data-gift-extra]");
     var out = {};
     document.querySelectorAll("[data-gift]").forEach(function (el) {
@@ -407,16 +429,21 @@
         "",
         "Je souhaite offrir une carte cadeau Bo’Cocon.",
         "",
+        "N° de carte : " + giftNumber,
         "Formule : " + (values.formule || "à définir ensemble"),
         "En plus : " + (extras.length ? extras.join(", ") : "non"),
         "Pour : " + (values.to || "…"),
         "De la part de : " + (values.from || "…"),
         "Petit mot : " + (values.msg || "…"),
         "",
-        "Merci de me recontacter pour finaliser la commande."
+        "Merci de me recontacter pour finaliser la commande.",
+        "",
+        "—",
+        "Réservé à Bo’Cocon, pour préparer la carte une fois le paiement reçu :",
+        atelierLink(values, extras)
       ].join("\n");
       setMail(giftForm, giftOrder,
-        "Carte cadeau Bo’Cocon" + (values.formule ? " – " + values.formule : "") + extras.map(function (n) { return " + " + n; }).join(""),
+        "Carte cadeau Bo’Cocon" + (values.formule ? " – " + values.formule : "") + extras.map(function (n) { return " + " + n; }).join("") + " – " + giftNumber,
         body);
     };
     /* arrivée depuis « C'est pour offrir » : offrir.html?formule=…&extras=… */
@@ -431,6 +458,248 @@
     giftForm.addEventListener("change", giftUpdate);
     giftForm.addEventListener("submit", function (e) { e.preventDefault(); });
     giftUpdate();
+  }
+
+  /* ---------- Atelier de la carte cadeau (carte-cadeau.html, page de Bo'Cocon) ----------
+     Un petit code évite qu'un client ouvre la carte avant d'avoir payé (ce n'est pas un
+     coffre-fort : la vraie garantie, c'est le numéro, que Bo'Cocon vérifie à la réservation).
+     La carte est dessinée dans un <canvas>, puis envoyée (partage du téléphone) ou
+     téléchargée en image PNG. */
+  var atelier = document.getElementById("atelier");
+  if (atelier) {
+    var CODE = "101641df764337ee84722f5b1010eb1ded4d0fe31c5accd33454d0f8d448de1f";   /* empreinte du code */
+    var lockForm = document.getElementById("atelier-lock");
+    var work = document.getElementById("atelier-work");
+    var lockError = lockForm.querySelector(".atelier__error");
+    var hex = function (buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+    };
+    lockForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var code = lockForm.elements.code.value.trim();
+      if (!window.crypto || !crypto.subtle) {
+        lockError.textContent = "Ce navigateur ne peut pas ouvrir cette page.";
+        lockError.hidden = false;
+        return;
+      }
+      crypto.subtle.digest("SHA-256", new TextEncoder().encode("bococon:" + code)).then(function (h) {
+        if (hex(h) !== CODE) {
+          lockError.textContent = "Ce n’est pas le bon code.";
+          lockError.hidden = false;
+          lockForm.elements.code.select();
+          return;
+        }
+        lockForm.hidden = true;
+        work.hidden = false;
+        startAtelier();
+      });
+    });
+
+    var startAtelier = function () {
+      var form = document.getElementById("atelier-form");
+      var canvas = document.getElementById("atelier-card");
+      var ctx = canvas.getContext("2d");
+      var shareBtn = document.getElementById("atelier-share");
+      var download = document.getElementById("atelier-download");
+      var W = canvas.width, H = canvas.height;
+      var C = { cream: "#fef9f0", taupe: "#c6b6a9", brown: "#744537", espresso: "#512814" };
+      var SERIF = '"Cormorant Garamond", Georgia, serif', SANS = 'Jost, "Helvetica Neue", Arial, sans-serif';
+      var blob = null, blobUrl = "", pending = 0;
+
+      /* les choix arrivent par le lien de l'e-mail (#n=…&formule=…) */
+      var q = new URLSearchParams(location.hash.slice(1));
+      form.elements.n.value = q.get("n") || newCardNumber();
+      form.elements.formule.value = q.get("formule") || "";
+      var wanted = (q.get("extras") || "").split(",");
+      form.querySelectorAll('input[name="extras"]').forEach(function (box) { box.checked = wanted.indexOf(box.value) !== -1; });
+      form.elements.pour.value = q.get("pour") || "";
+      form.elements.de.value = q.get("de") || "";
+      form.elements.mot.value = q.get("mot") || "";
+
+      var values = function () {
+        return {
+          n: form.elements.n.value.trim(),
+          formule: form.elements.formule.value,
+          extras: [].slice.call(form.querySelectorAll('input[name="extras"]:checked')).map(function (b) { return b.value; }),
+          pour: form.elements.pour.value.trim(),
+          de: form.elements.de.value.trim(),
+          mot: form.elements.mot.value.trim(),
+          valable: form.elements.valable.value
+        };
+      };
+
+      /* texte espacé (lettres écartées, comme les petits titres du site) */
+      var spaced = function (text, x, y, spacing, align) {
+        var chars = Array.from(text), widths = chars.map(function (c) { return ctx.measureText(c).width; });
+        var total = widths.reduce(function (a, b) { return a + b; }, 0) + spacing * Math.max(0, chars.length - 1);
+        var cx = align === "right" ? x - total : align === "center" ? x - total / 2 : x;
+        ctx.textAlign = "left";
+        chars.forEach(function (c, i) { ctx.fillText(c, cx, y); cx += widths[i] + spacing; });
+        return total;
+      };
+      /* découpe en lignes d'une largeur maximale */
+      var wrap = function (text, maxW, maxLines) {
+        var words = text.split(/\s+/), lines = [], line = "";
+        words.forEach(function (w) {
+          var test = line ? line + " " + w : w;
+          if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = w; }
+          else line = test;
+        });
+        if (line) lines.push(line);
+        if (lines.length > maxLines) {
+          lines = lines.slice(0, maxLines);
+          var last = lines[maxLines - 1];
+          while (last && ctx.measureText(last + "…").width > maxW) last = last.slice(0, -1);
+          lines[maxLines - 1] = last + "…";
+        }
+        return lines;
+      };
+      var roundRect = function (x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      };
+      var longDate = function (iso) {
+        var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+        if (!m) return "";
+        var mois = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+        return (+m[3] === 1 ? "1er" : +m[3]) + " " + mois[+m[2] - 1] + " " + m[1];
+      };
+
+      var arch = new Image();
+      arch.src = "assets/arche-b.png";
+
+      var draw = function () {
+        var v = values();
+        ctx.clearRect(0, 0, W, H);
+        /* fond taupe et liseré crème, comme la carte de la page Offrir */
+        roundRect(0, 0, W, H, 44);
+        ctx.fillStyle = C.taupe;
+        ctx.fill();
+        roundRect(30, 30, W - 60, H - 60, 28);
+        ctx.strokeStyle = "rgba(254, 249, 240, .75)";
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+        /* l'arche « B » à gauche */
+        if (arch.complete && arch.naturalWidth) {
+          var ah = 620, aw = ah * arch.naturalWidth / arch.naturalHeight;
+          ctx.drawImage(arch, 130, 110, aw, ah);
+        }
+        /* à droite : le texte, centré en hauteur au-dessus de la ligne du bas */
+        var x = 640, maxW = W - x - 120, blocks = [];
+        ctx.textBaseline = "alphabetic";
+        ctx.font = "600 30px " + SANS;
+        blocks.push({ h: 30, gap: 0, paint: function (y) { ctx.fillStyle = C.cream; ctx.font = "600 30px " + SANS; spaced("CARTE CADEAU", x, y + 30, 7); } });
+        /* « Pour Prénom » : aussi grand que possible, sur 2 lignes au plus */
+        var pour = "Pour " + (v.pour || "…"), size = 96;
+        ctx.font = "italic 500 " + size + "px " + SERIF;
+        while (size > 64 && ctx.measureText(pour).width > maxW) { size -= 4; ctx.font = "italic 500 " + size + "px " + SERIF; }
+        var pourLines = wrap(pour, maxW, 2), pourSize = size;
+        blocks.push({ h: pourLines.length * pourSize * 1.05, gap: 18, paint: function (y) {
+          ctx.fillStyle = C.espresso; ctx.font = "italic 500 " + pourSize + "px " + SERIF; ctx.textAlign = "left";
+          pourLines.forEach(function (l, i) { ctx.fillText(l, x, y + pourSize * .82 + i * pourSize * 1.05); });
+        } });
+        if (v.formule) {
+          ctx.font = "600 48px " + SERIF;
+          var fw = Math.min(maxW, ctx.measureText(v.formule).width + 120);
+          blocks.push({ h: 96, gap: 34, paint: function (y) {
+            ctx.beginPath();
+            ctx.ellipse(x + fw / 2, y + 48, fw / 2, 46, 0, 0, Math.PI * 2);
+            ctx.fillStyle = C.cream; ctx.fill();
+            ctx.lineWidth = 4; ctx.strokeStyle = C.espresso; ctx.stroke();
+            ctx.fillStyle = C.espresso; ctx.font = "600 48px " + SERIF; ctx.textAlign = "center";
+            ctx.fillText(v.formule, x + fw / 2, y + 63);
+            ctx.textAlign = "left";
+          } });
+        }
+        if (v.extras.length) {
+          blocks.push({ h: 40, gap: 20, paint: function (y) {
+            ctx.fillStyle = C.espresso; ctx.font = "italic 500 40px " + SERIF; ctx.textAlign = "left";
+            ctx.fillText("+ " + v.extras.join(" · "), x, y + 32);
+          } });
+        }
+        if (v.mot) {
+          ctx.font = "italic 400 42px " + SERIF;
+          var motLines = wrap(v.mot, maxW, 4);
+          blocks.push({ h: motLines.length * 54, gap: 32, paint: function (y) {
+            ctx.fillStyle = C.brown; ctx.font = "italic 400 42px " + SERIF; ctx.textAlign = "left";
+            motLines.forEach(function (l, i) { ctx.fillText(l, x, y + 36 + i * 54); });
+          } });
+        }
+        if (v.de) {
+          ctx.font = "400 30px " + SANS;
+          var deLines = wrap("De la part de " + v.de, maxW, 2);
+          blocks.push({ h: deLines.length * 40, gap: 30, paint: function (y) {
+            ctx.fillStyle = C.brown; ctx.font = "400 30px " + SANS;
+            deLines.forEach(function (l, i) { spaced(l, x, y + 28 + i * 40, 2.4); });
+          } });
+        }
+        var total = blocks.reduce(function (t, b, i) { return t + b.h + (i ? b.gap : 0); }, 0);
+        var y = Math.max(80, 110 + (620 - total) / 2);
+        blocks.forEach(function (b, i) { if (i) y += b.gap; b.paint(y); y += b.h; });
+        /* ligne du bas : numéro, date de validité, adresse du site */
+        ctx.strokeStyle = "rgba(81, 40, 20, .2)";
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(130, 820); ctx.lineTo(W - 130, 820); ctx.stroke();
+        ctx.fillStyle = C.espresso;
+        ctx.font = "500 27px " + SANS;
+        if (v.n) spaced("Carte n° " + v.n, 130, 884, 3);
+        spaced("bococon.fr", W - 130, 884, 3, "right");
+        var until = longDate(v.valable);
+        if (until) { ctx.font = "400 27px " + SANS; spaced("Valable jusqu’au " + until, W / 2 + 40, 884, 1.5, "center"); }
+        save();
+      };
+
+      /* l'image à envoyer / télécharger */
+      var save = function () {
+        var ticket = ++pending;
+        canvas.toBlob(function (b) {
+          if (!b || ticket !== pending) return;
+          blob = b;
+          if (blobUrl) URL.revokeObjectURL(blobUrl);
+          blobUrl = URL.createObjectURL(b);
+          download.href = blobUrl;
+          download.download = "carte-cadeau-" + (values().n || "bococon").replace(/[^\w-]+/g, "") + ".png";
+        }, "image/png");
+      };
+      download.addEventListener("click", function (e) { if (!blob) e.preventDefault(); });
+
+      /* « Envoyer la carte » : le partage du téléphone (WhatsApp, Messages, e-mail…) */
+      try {
+        var probe = new File([new Blob(["x"], { type: "image/png" })], "x.png", { type: "image/png" });
+        shareBtn.hidden = !(navigator.canShare && navigator.canShare({ files: [probe] }));
+      } catch (err) { shareBtn.hidden = true; }
+      shareBtn.addEventListener("click", function () {
+        if (!blob) return;
+        var file = new File([blob], download.download, { type: "image/png" });
+        navigator.share({ files: [file], title: "Carte cadeau Bo’Cocon" }).catch(function () { /* partage annulé */ });
+      });
+
+      var queued = false;
+      var redraw = function () {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(function () { queued = false; draw(); });
+      };
+      form.addEventListener("input", redraw);
+      form.addEventListener("change", redraw);
+      form.addEventListener("submit", function (e) { e.preventDefault(); });
+
+      /* on attend les polices du site et l'arche avant de dessiner */
+      draw();
+      var ready = [arch.decode ? arch.decode().catch(function () {}) : Promise.resolve()];
+      if (document.fonts && document.fonts.load) {
+        ["600 30px Jost", "400 30px Jost", "500 27px Jost", 'italic 500 96px "Cormorant Garamond"',
+         'italic 400 42px "Cormorant Garamond"', '600 48px "Cormorant Garamond"'].forEach(function (f) {
+          ready.push(document.fonts.load(f).catch(function () {}));
+        });
+      }
+      Promise.all(ready).then(draw);
+    };
   }
 
   /* ---------- Choix transmis d'une page à l'autre (?formule=…&extras=…) ---------- */
