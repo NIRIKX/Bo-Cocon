@@ -489,26 +489,8 @@ main:focus { outline: none; }
 .intro__door--right .intro__door-face { right: 0; }
 .intro__door-face .arch-mono { height: min(62vh, 470px); }
 
-.intro__skip {
-  position: absolute;
-  right: 20px;
-  bottom: 20px;
-  z-index: 2;
-  padding: 8px 16px;
-  border: 1px solid rgba(81, 40, 20, .35);
-  border-radius: var(--radius-pill);
-  background: rgba(254, 249, 240, .6);
-  color: var(--espresso);
-  font: 500 .75rem/1 var(--font-sans);
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  cursor: pointer;
-  opacity: 0;
-  animation: fadeIn .5s ease .5s forwards;
-}
-.intro__skip:hover { background: var(--cream); }
-
-/* Passer l'intro : sortie rapide */
+/* Passer l'intro (un clic ou un toucher n'importe où, la molette, Échap ; plus de bouton
+   « Passer » depuis le 07/12/2026, demande de la cuisinière) : sortie rapide */
 .intro-on .intro.is-leaving { animation: introOutFast .6s ease forwards; }
 .intro.is-leaving .intro__stage { animation: stageOutFast .6s ease forwards; }
 
@@ -2362,7 +2344,6 @@ fieldset.field { container-type: inline-size; }
   body { font-size: 1rem; }
   .hero__actions .btn { width: 100%; }
   .footer__grid { grid-template-columns: 1fr; }
-  .intro__skip { right: 16px; bottom: 16px; }
   .intro__door::after { width: 24px; }
 }
 
@@ -2382,7 +2363,6 @@ fieldset.field { container-type: inline-size; }
     stroke-dashoffset: 0 !important;
     clip-path: none !important;
   }
-  .intro__skip { animation: none; opacity: 1; }
   .badge__ring { animation: none; }
   .tax__more[open] .tax__details { animation: none; }
   .js .rise,

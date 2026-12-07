@@ -65,7 +65,7 @@ le contour du territoire de la Vaunage (« à la Vaunage » — contour réel de
 Calvisson, Caveirac, Clarensac, Congénies, Langlade, Nages-et-Solorgues, Saint-Côme-et-Maruéjols,
 Saint-Dionisy). Un soleil se lève derrière le Pic et les 9 villages s’allument un à un dans la
 Vaunage, avant l’arrivée sur la page d’accueil (environ 5,5 s).
-Un clic, la molette ou la touche Échap permettent de la passer. L’intro n’est pas rejouée
+Il n’y a pas de bouton « Passer » : un clic (ou un toucher) n’importe où, la molette ou la touche Échap permettent de la passer. L’intro n’est pas rejouée
 lorsque l’on revient sur l’accueil depuis une autre page du site.
 
 ## Les pages

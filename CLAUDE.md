@@ -220,6 +220,8 @@
 - Ouverture (intro) : les battants au « B » s’ouvrent (à garder absolument : le propriétaire
   y tient), puis le Pic Saint-Loup et la Vaunage au trait (soleil, 9 villages, « Du Pic
   Saint-Loup » / « à la Vaunage »). Accélérée à sa demande : environ 5,5 s au lieu de 7,2 s.
-  Timings dans `css/style.css` (`.intro…`), sécurité JS à 7,5 s.
+  Timings dans `css/style.css` (`.intro…`), sécurité JS à 7,5 s. Plus de bouton « Passer »
+  (enlevé le 07/12/2026, demande de la cuisinière) : un clic ou un toucher n’importe où, la
+  molette ou Échap la passent toujours.
 - Coordonnées : bococon.contact@gmail.com · 07 81 18 86 07 · du Pic Saint-Loup à la
   Vaunage.
