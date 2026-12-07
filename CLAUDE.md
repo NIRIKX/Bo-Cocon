@@ -81,11 +81,15 @@
   js/main.js), écrit dans l’e-mail et dans son objet. En bas de l’e-mail, un lien
   « Réservé à Bo’Cocon » ouvre la page privée `carte-cadeau.html` (en-tête `prive: oui` :
   pas d’ouverture animée, `noindex`, pas dans le menu) avec la commande déjà remplie (les
-  infos passent après le `#` de l’adresse, jamais envoyées au serveur). Petit cadenas : un
-  code à 4 chiffres, donné au propriétaire et à la cuisinière (tous deux y ont accès), **jamais
-  écrit dans le dépôt** (seulement son empreinte SHA-256 de « bococon: » + code, `CODE` dans
-  js/main.js ; pour le changer, remplacer l’empreinte). Ce n’est pas une vraie sécurité :
-  la vraie garantie est le numéro, vérifié à la réservation. Une fois le paiement reçu, elle
+  infos passent après le `#` de l’adresse, jamais envoyées au serveur). Cadenas : un code
+  de 10 chiffres choisi par la cuisinière le 07/12/2026 (elle voulait plus solide que le
+  premier, à 4 chiffres), connu d’elle et du propriétaire (tous deux y ont accès), **jamais
+  écrit dans le dépôt** : seulement son empreinte lente (`LOCK` dans js/main.js : PBKDF2
+  SHA-256, 600 000 tours, sel aléatoire ; espaces, points, tirets et majuscules ignorés).
+  Pour le changer : `hashlib.pbkdf2_hmac("sha256", code, sel, 600000).hex()` en Python avec
+  un nouveau sel. Le site n’ayant pas de serveur, ce n’est pas un coffre-fort : la vraie
+  garantie est le numéro, vérifié à la réservation (une fausse image peut toujours se
+  fabriquer sans le site). Une fois le paiement reçu, elle
   vérifie les infos, la carte se dessine (`canvas` 1600×1000, arche « B », couleurs du site)
   et elle l’envoie (« Envoyer la carte » = partage du téléphone, WhatsApp, e-mail…) ou la
   télécharge en image (PNG). Date de validité facultative. Étape 3 d’Offrir changée en

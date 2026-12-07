@@ -461,37 +461,62 @@
   }
 
   /* ---------- Atelier de la carte cadeau (carte-cadeau.html, page de Bo'Cocon) ----------
-     Un petit code évite qu'un client ouvre la carte avant d'avoir payé (ce n'est pas un
-     coffre-fort : la vraie garantie, c'est le numéro, que Bo'Cocon vérifie à la réservation).
+     Un code évite qu'un client ouvre la carte avant d'avoir payé. Le code n'est écrit nulle
+     part : seule son empreinte est ici, calculée lentement (PBKDF2, 600 000 tours, avec un
+     sel) pour qu'essayer tous les codes prenne beaucoup trop de temps. Ce n'est pas un
+     coffre-fort (le site n'a pas de serveur) : la vraie garantie, c'est le numéro de la
+     carte, que Bo'Cocon vérifie à la réservation.
      La carte est dessinée dans un <canvas>, puis envoyée (partage du téléphone) ou
      téléchargée en image PNG. */
   var atelier = document.getElementById("atelier");
   if (atelier) {
-    var CODE = "101641df764337ee84722f5b1010eb1ded4d0fe31c5accd33454d0f8d448de1f";   /* empreinte du code */
+    var LOCK = {
+      sel: "4b095dade65a6cbbe747deed7b9324fe",
+      tours: 600000,
+      empreinte: "8b3e62cea4cc49f73b5f71f58fbb5509030b6df2a207f0f43ba5febf519c1f12"
+    };
     var lockForm = document.getElementById("atelier-lock");
+    var lockButton = lockForm.querySelector("button");
     var work = document.getElementById("atelier-work");
     var lockError = lockForm.querySelector(".atelier__error");
     var hex = function (buf) {
       return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
     };
+    var showLockError = function (text) {
+      lockError.textContent = text;
+      lockError.hidden = false;
+    };
     lockForm.addEventListener("submit", function (e) {
       e.preventDefault();
-      var code = lockForm.elements.code.value.trim();
-      if (!window.crypto || !crypto.subtle) {
-        lockError.textContent = "Ce navigateur ne peut pas ouvrir cette page.";
-        lockError.hidden = false;
+      if (lockButton.disabled) return;
+      /* espaces, points, tirets et majuscules ne comptent pas */
+      var code = lockForm.elements.code.value.toLowerCase().replace(/[^a-z0-9]/g, "");
+      if (!code) return;
+      if (!window.crypto || !crypto.subtle || !window.TextEncoder) {
+        showLockError("Ce navigateur ne peut pas ouvrir cette page.");
         return;
       }
-      crypto.subtle.digest("SHA-256", new TextEncoder().encode("bococon:" + code)).then(function (h) {
-        if (hex(h) !== CODE) {
-          lockError.textContent = "Ce n’est pas le bon code.";
-          lockError.hidden = false;
+      lockButton.disabled = true;
+      lockButton.textContent = "Vérification…";
+      lockError.hidden = true;
+      var enc = new TextEncoder();
+      crypto.subtle.importKey("raw", enc.encode(code), "PBKDF2", false, ["deriveBits"]).then(function (key) {
+        return crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: enc.encode(LOCK.sel), iterations: LOCK.tours }, key, 256);
+      }).then(function (bits) {
+        lockButton.disabled = false;
+        lockButton.textContent = "Ouvrir";
+        if (hex(bits) !== LOCK.empreinte) {
+          showLockError("Ce n’est pas le bon code.");
           lockForm.elements.code.select();
           return;
         }
         lockForm.hidden = true;
         work.hidden = false;
         startAtelier();
+      }).catch(function () {
+        lockButton.disabled = false;
+        lockButton.textContent = "Ouvrir";
+        showLockError("Ce navigateur ne peut pas ouvrir cette page.");
       });
     });
 
