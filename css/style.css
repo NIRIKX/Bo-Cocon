@@ -2049,16 +2049,24 @@ fieldset.field { container-type: inline-size; }
   gap: 12px;
   max-width: 300px;
   margin: 0;
-  padding: 24px 28px 18px;
+  padding: 26px 28px 20px;
+  border: 1px solid rgba(190, 154, 128, .35);
   border-radius: 22px;
-  background: var(--brown);
+  background: #fff;   /* logo officiel de l'Urssaf, dans ses couleurs, sur blanc */
 }
 .avance__logo { display: block; width: 220px; max-width: 100%; height: auto; }
 .avance__urssaf figcaption {
+  display: grid;
+  gap: 8px;
   font-size: .82rem;
   line-height: 1.45;
   text-align: center;
-  color: rgba(254, 249, 240, .82);
+  color: var(--ink);
+}
+.avance__baseline {
+  font-weight: 500;
+  letter-spacing: .02em;
+  color: var(--brown);
 }
 /* J, J+2, J+3 */
 .avance__days {

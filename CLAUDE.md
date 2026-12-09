@@ -184,11 +184,13 @@
 - Avance immédiate (`#avance-immediate`, formules.html, juste sous le bandeau, fond lin) :
   informations imposées par l’Urssaf, données par la cuisinière le 09/12/2026 (« seulement
   dans l’onglet crédit d’impôt », « un truc sympa ») : titre « L’avance immédiate, comment ça
-  marche ? », carte brune avec le logo Urssaf + « Au service de notre protection sociale »
-  (`assets/logo-urssaf.png`, couleur crème, détouré depuis sa capture WhatsApp, faute
-  d’accès au site de l’Urssaf) et « L’avance immédiate, un service proposé par l’Urssaf. » ;
-  frise J · Validation / J+2 · Prélèvement / J+3 · Paiement (`.avance__days` ; le début de
-  la 1re étape était coupé sur sa capture : « Validation » déduit, à faire confirmer) ;
+  marche ? », carte blanche avec le logo officiel de l’Urssaf dans ses couleurs (fichier
+  envoyé par la cuisinière le 09/12/2026, `assets/logo-urssaf.png`, 550×103, fond
+  transparent, sans baseline), puis en texte la baseline « Au service de notre protection
+  sociale » (`.avance__baseline`, demandée : « logo et baseline Urssaf ») et « L’avance
+  immédiate, un service proposé par l’Urssaf. » ; frise J · Validation (de la demande de
+  paiement (sous 48 h), confirmé par elle) / J+2 · Prélèvement / J+3 · Paiement
+  (`.avance__days`) ;
   5 étapes (`.avance__steps`, fond taupe : Vous êtes inscrit, Une demande chaque mois, Vous
   êtes prévenu, 48 h pour valider, L’organisme est payé ; l’une sous l’autre sous 1100 px)
   + « Service gratuit et facultatif… » ; « Cadre réglementaire » (`.avance__rules`, arrêté
