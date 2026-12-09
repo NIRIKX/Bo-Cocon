@@ -190,6 +190,7 @@ html {
   /* site clair : même en mode sombre, le téléphone garde un fond crème (pas d'écran noir) */
   color-scheme: light;
   background: var(--cream);
+  -webkit-tap-highlight-color: transparent;   /* pas de reflet bleu sur un lien touché */
 }
 /* Passage d'une page à l'autre : fondu doux (navigateurs récents), au lieu d'un écran vide
    entre les deux pages (remarque du propriétaire, 09/12/2026) */
@@ -198,6 +199,11 @@ html {
 }
 ::view-transition-old(root),
 ::view-transition-new(root) { animation-duration: .3s; }
+/* changement de page sans rechargement (js/main.js) : le contenu s'efface puis revient,
+   l'en-tête et le pied de page restent en place */
+main { transition: opacity .16s ease; }
+main.is-leaving,
+main.is-entering { opacity: 0; }
 /* en douceur seulement une fois la page chargée (js/main.js) : en arrivant d'un autre onglet
    sur une partie de page, on y est tout de suite, sans voir glisser toute la page */
 html.smooth-scroll { scroll-behavior: smooth; }

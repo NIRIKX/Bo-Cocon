@@ -263,7 +263,19 @@
   une partie d’une autre page (concept.html#engagements), la page s’ouvre directement au
   bon endroit. Avant, elle s’ouvrait en haut puis glissait jusqu’en bas (remarque de la
   cuisinière, 09/12/2026 : « comme si ça défilait d’une page à l’autre »).
-- Passage d’une page à l’autre : fondu doux de 0,3 s (`@view-transition { navigation: auto }`,
+- **Changement de page sans rechargement** (09/12/2026 ; le fondu ci-dessous n’avait pas
+  suffi : le propriétaire voyait toujours un écran noir entre deux pages, « repoussant ») :
+  js/main.js intercepte les liens vers les pages du site, va chercher la page (préchargée
+  dès que le doigt touche le lien ou que la souris le survole), remplace seulement `<main>`
+  avec un fondu (`main.is-leaving` / `.is-entering`, 0,16 s), met à jour le titre, la
+  description, `body[data-page]` et `aria-current` du menu, puis l’adresse (`pushState` ;
+  bouton Retour géré, hauteur retenue dans l’historique). En-tête et pied de page restent en
+  place (pied identique sur toutes les pages). Au moindre souci : chargement normal.
+  **Tout code qui dépend du contenu d’une page doit aller dans `initPage()`** (relancée
+  après chaque changement). Tests Playwright : `waitForNavigation` se résout aussi sur ces
+  changements, mais `addInitScript` ne se relance pas (pas de nouveau document).
+  Reflet bleu des liens touchés enlevé (`-webkit-tap-highlight-color: transparent`).
+- Passage d’une page à l’autre (chargement complet) : fondu doux de 0,3 s (`@view-transition { navigation: auto }`,
   sauf « mouvement réduit » ; Chrome / Android récents, Safari 18.2+, ignoré ailleurs), au lieu
   de l’écran vide (noir en mode sombre) que le propriétaire voyait entre deux pages
   (09/12/2026, « ça fait mal aux yeux »). Aussi : `color-scheme: light` (CSS + `<meta>`) et
