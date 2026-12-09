@@ -263,6 +263,12 @@
   une partie d’une autre page (concept.html#engagements), la page s’ouvre directement au
   bon endroit. Avant, elle s’ouvrait en haut puis glissait jusqu’en bas (remarque de la
   cuisinière, 09/12/2026 : « comme si ça défilait d’une page à l’autre »).
+- Passage d’une page à l’autre : fondu doux de 0,3 s (`@view-transition { navigation: auto }`,
+  sauf « mouvement réduit » ; Chrome / Android récents, Safari 18.2+, ignoré ailleurs), au lieu
+  de l’écran vide (noir en mode sombre) que le propriétaire voyait entre deux pages
+  (09/12/2026, « ça fait mal aux yeux »). Aussi : `color-scheme: light` (CSS + `<meta>`) et
+  fond crème sur `html`, pour que le téléphone en mode sombre garde un fond clair. Pas de
+  `view-transition-name` sur l’en-tête (risque de casser le menu du téléphone, voir plus haut).
 - « Mon parcours » (frise chronologique sans logo, de gauche à droite ; de haut en bas sous
   760 px ; texte donné par le propriétaire, au « je ») : « Mes études » — Diplômée en
   hôtellerie-restauration ; « Expérience » — 10 ans de métier en restauration (mots de la
