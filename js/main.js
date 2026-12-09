@@ -6,6 +6,17 @@
   var intro = document.getElementById("intro");
   root.classList.add("js-main");
 
+  /* Défilement en douceur seulement une fois la page chargée : en arrivant par le menu sur
+     une partie d'une autre page (concept.html#engagements), la page s'ouvre directement au
+     bon endroit, au lieu de s'ouvrir en haut puis de glisser jusqu'en bas. */
+  function smoothLater() {
+    requestAnimationFrame(function () {
+      setTimeout(function () { root.classList.add("smooth-scroll"); }, 60);
+    });
+  }
+  if (document.readyState === "complete") smoothLater();
+  else window.addEventListener("load", smoothLater);
+
   function ready() {
     root.classList.add("is-ready");
   }

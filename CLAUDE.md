@@ -65,7 +65,8 @@
   SIRET 131 507 774 00019, TVA FR 84 131 507 774 (franchise en base, art. 293 B du CGI),
   RNE, déclaration Services à la Personne n° SAP 131507774, médiateur SMP. Corrigé avec
   son accord le même soir : paiement « par virement bancaire ou CESU préfinancé » (son
-  texte avait des crochets de modèle), e-mail bococon.contact@gmail.com (elle avait mis
+  texte avait des crochets de modèle), devenu le 09/12/2026 à sa demande « par virement
+  bancaire ou via l’API Tiers de prestation (avance immédiate) » (pas de CESU), e-mail bococon.contact@gmail.com (elle avait mis
   son adresse perso), hébergeur Cloudflare, Inc. (101 Townsend Street, San Francisco, CA
   94107, États-Unis, +1 (650) 319-8930) au lieu de Cloudflare SAS France. Rien à
   inventer : ne changer qu’avec son accord.
@@ -95,7 +96,8 @@
   télécharge en image (PNG). Date de validité facultative. Étape 3 d’Offrir changée en
   conséquence. Styles `.atelier…` dans css/style.css.
 - Paiement (demandé par le propriétaire le 07/12/2026, rien de fait) : aujourd’hui, pas de
-  paiement sur le site (virement ou CESU préfinancé, d’après les CGV). Expliqué : avec
+  paiement sur le site (virement ou API Tiers de prestation = avance immédiate, d’après les
+  CGV : elle passe donc par l’avance immédiate de l’Urssaf, 09/12/2026). Expliqué : avec
   l’avance immédiate du crédit d’impôt, le client paie sa moitié à l’Urssaf (pas au site) ;
   un paiement par carte (lien Stripe / SumUp envoyé par elle, ou bouton « Payer » sur le
   site) servirait surtout aux cartes cadeaux et aux clients sans avance immédiate ; compte
@@ -177,7 +179,21 @@
   donné par la cuisinière le 03/12/2026 (adhésion pas obligatoire, conditions, fonctionnement,
   48 h, contact = l’organisme de services à la personne), avec un lien « plafonds de crédit
   d’impôt » vers impots.gouv.fr/portail/particulier/emploi-domicile. Le « 50 % » reste en
-  place à l’ouverture (`align-items: start` + `margin-top` de `.tax__figure`).
+  place à l’ouverture (`align-items: start` + `margin-top` de `.tax__figure`). Un « * » à
+  la fin du titre du bandeau (`.tax__star`) mène aux conditions en bas de la partie suivante.
+- Avance immédiate (`#avance-immediate`, formules.html, juste sous le bandeau, fond lin) :
+  informations imposées par l’Urssaf, données par la cuisinière le 09/12/2026 (« seulement
+  dans l’onglet crédit d’impôt », « un truc sympa ») : titre « L’avance immédiate, comment ça
+  marche ? », carte brune avec le logo Urssaf + « Au service de notre protection sociale »
+  (`assets/logo-urssaf.png`, couleur crème, détouré depuis sa capture WhatsApp, faute
+  d’accès au site de l’Urssaf) et « L’avance immédiate, un service proposé par l’Urssaf. » ;
+  frise J · Validation / J+2 · Prélèvement / J+3 · Paiement (`.avance__days` ; le début de
+  la 1re étape était coupé sur sa capture : « Validation » déduit, à faire confirmer) ;
+  5 étapes (`.avance__steps`, fond taupe : Vous êtes inscrit, Une demande chaque mois, Vous
+  êtes prévenu, 48 h pour valider, L’organisme est payé ; l’une sous l’autre sous 1100 px)
+  + « Service gratuit et facultatif… » ; « Cadre réglementaire » (`.avance__rules`, arrêté
+  du 17 mars 2015, 4 points) ; texte légal « * Les prestations éligibles… » en petit
+  (`#avance-mentions`). Textes mis tels quels.
 - Pages et menu : Accueil (`./`, ajouté le 21/11/2026 : sans lui, le propriétaire croyait
   que la première page — titre et grand « B » — avait disparu), Le concept (`concept.html` : `#approche`, `#parcours`, `#deroule` fond
   taupe clair, `#engagements` fond lin), Formules (`formules.html` : `#formules`,
@@ -238,6 +254,11 @@
   sur l’en-tête en dessous de 900 px — sinon, après avoir fait défiler, l’en-tête sort de
   l’écran et le menu se réduit à 68 px. Le défilement derrière le menu est bloqué en JS
   (`touchmove` / `wheel` sur l’en-tête). Le body utilise `overflow-x: clip`.
+- Défilement en douceur (`scroll-behavior: smooth`) seulement une fois la page chargée
+  (`html.smooth-scroll`, ajouté par js/main.js après `load`) : en arrivant par le menu sur
+  une partie d’une autre page (concept.html#engagements), la page s’ouvre directement au
+  bon endroit. Avant, elle s’ouvrait en haut puis glissait jusqu’en bas (remarque de la
+  cuisinière, 09/12/2026 : « comme si ça défilait d’une page à l’autre »).
   Tests Playwright : toucher avec `touchscreen.tap(x, y)` (`locator.tap()` fait défiler la
   page tout seul) et faire défiler au doigt avec `Input.dispatchTouchEvent` (CDP).
 - « Mon parcours » (frise chronologique sans logo, de gauche à droite ; de haut en bas sous
