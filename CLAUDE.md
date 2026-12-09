@@ -102,9 +102,9 @@
   un paiement par carte (lien Stripe / SumUp envoyé par elle, ou bouton « Payer » sur le
   site) servirait surtout aux cartes cadeaux et aux clients sans avance immédiate ; compte
   à ouvrir par elle (SIRET, RIB, identité) ; CGV et confidentialité à compléter avec son
-  accord. Questions posées, réponses attendues : est-elle inscrite à l’avance immédiate /
-  a-t-elle un logiciel de facturation ? carte pour tout ou seulement les cartes cadeaux ?
-  a-t-elle déjà une appli de paiement ?
+  accord. Questions posées : avance immédiate → oui (réponse du
+  09/12/2026) ; encore attendu : carte pour tout ou seulement les cartes cadeaux ? a-t-elle
+  déjà une appli de paiement ?
 - Propriété : aujourd’hui le dépôt est sur le compte GitHub du propriétaire ; il veut que
   le site appartienne à sa cousine (Bo’Cocon), qui ne sait pas gérer la technique.
   Proposé : tout au nom de l’entreprise avec l’adresse bococon.contact@gmail.com (compte
@@ -254,13 +254,13 @@
   sur l’en-tête en dessous de 900 px — sinon, après avoir fait défiler, l’en-tête sort de
   l’écran et le menu se réduit à 68 px. Le défilement derrière le menu est bloqué en JS
   (`touchmove` / `wheel` sur l’en-tête). Le body utilise `overflow-x: clip`.
+  Tests Playwright : toucher avec `touchscreen.tap(x, y)` (`locator.tap()` fait défiler la
+  page tout seul) et faire défiler au doigt avec `Input.dispatchTouchEvent` (CDP).
 - Défilement en douceur (`scroll-behavior: smooth`) seulement une fois la page chargée
   (`html.smooth-scroll`, ajouté par js/main.js après `load`) : en arrivant par le menu sur
   une partie d’une autre page (concept.html#engagements), la page s’ouvre directement au
   bon endroit. Avant, elle s’ouvrait en haut puis glissait jusqu’en bas (remarque de la
   cuisinière, 09/12/2026 : « comme si ça défilait d’une page à l’autre »).
-  Tests Playwright : toucher avec `touchscreen.tap(x, y)` (`locator.tap()` fait défiler la
-  page tout seul) et faire défiler au doigt avec `Input.dispatchTouchEvent` (CDP).
 - « Mon parcours » (frise chronologique sans logo, de gauche à droite ; de haut en bas sous
   760 px ; texte donné par le propriétaire, au « je ») : « Mes études » — Diplômée en
   hôtellerie-restauration ; « Expérience » — 10 ans de métier en restauration (mots de la
