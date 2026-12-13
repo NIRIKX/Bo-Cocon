@@ -401,24 +401,57 @@
       try { var r = new Uint32Array(1); crypto.getRandomValues(r); n = 100000 + r[0] % 900000; } catch (err) {}
       return String(n);
     }
+    /* Lien « Réservé à Bo’Cocon » de l’e-mail d’Offrir : …/carte-cadeau#<choix>.<numéro>.
+       Les choix (formule, compléments, pour, de, petit mot) sont codés en base64 « url » :
+       rien que des lettres, des chiffres, « - » et « _ » (pas d’espace, de « % », de « + » ni
+       de « & »), pour que les messageries en fassent un lien cliquable : avec l’ancien format
+       (#n=…&formule=…&pour=…), le lien n’était pas cliquable chez la cuisinière (13/12/2026).
+       Le numéro de la carte, en clair, termine le lien. Les anciens liens restent lus. */
+    var GIFT_FORMULES = ["Première lueur", "Semaine allégée", "Cocon mois d’or"];
+    var GIFT_EXTRAS = ["Douces énergies", "Les courses"];
+    function giftEncode(v) {
+      var f = GIFT_FORMULES.indexOf(v.formule), x = 0;
+      v.extras.forEach(function (name) { var i = GIFT_EXTRAS.indexOf(name); if (i !== -1) x |= 1 << i; });
+      var parts = [f === -1 ? v.formule || "" : String(f + 1), x ? String(x) : "", v.pour || "", v.de || "", v.mot || ""]
+        .map(function (t) { return t.replace(/\s+/g, " ").trim(); });
+      while (parts.length && !parts[parts.length - 1]) parts.pop();
+      var bytes = new TextEncoder().encode(parts.join("\n")), bin = "";
+      for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "") + "." + v.n;
+    }
+    function giftDecode(hash) {
+      var out = { n: "", formule: "", extras: [], pour: "", de: "", mot: "" };
+      if (hash.indexOf("=") !== -1) {   /* ancien lien : #n=…&formule=…&extras=…&pour=…&de=…&mot=… */
+        var q = new URLSearchParams(hash);
+        Object.keys(out).forEach(function (k) { out[k] = q.get(k) || ""; });
+        out.extras = out.extras ? out.extras.split(",") : [];
+        return out;
+      }
+      var m = /^([\w-]*)\.(\d+)$/.exec(hash);
+      if (!m) return out;
+      out.n = m[2];
+      try {
+        var bin = atob(m[1].replace(/-/g, "+").replace(/_/g, "/")), bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        var p = new TextDecoder().decode(bytes).split("\n"), x = parseInt(p[1], 10) || 0;
+        out.formule = /^\d+$/.test(p[0] || "") ? GIFT_FORMULES[p[0] - 1] || "" : p[0] || "";
+        out.extras = GIFT_EXTRAS.filter(function (name, i) { return x & (1 << i); });
+        out.pour = p[2] || ""; out.de = p[3] || ""; out.mot = p[4] || "";
+      } catch (err) {}
+      return out;
+    }
 
     var giftForm = document.getElementById("gift-form");
     if (giftForm) {
       var giftOrder = document.getElementById("gift-order");
       var giftNumber = newCardNumber();   /* le même tant que la page reste ouverte */
       /* lien vers la page qui fabrique la carte (carte-cadeau.html), avec les choix dans la
-         partie « # » de l'adresse : elle n'est jamais envoyée au serveur. Sur Cloudflare, les
-         adresses n'ont pas de « .html » (/offrir) : on fait pareil (/carte-cadeau). */
+         partie « # » de l'adresse (giftEncode) : elle n'est jamais envoyée au serveur. Sur
+         Cloudflare, les adresses n'ont pas de « .html » (/offrir) : on fait pareil (/carte-cadeau). */
       var atelierLink = function (v, extras) {
-        var q = new URLSearchParams();
-        q.set("n", giftNumber);
-        if (v.formule) q.set("formule", v.formule);
-        if (extras.length) q.set("extras", extras.join(","));
-        if (v.to) q.set("pour", v.to);
-        if (v.from) q.set("de", v.from);
-        if (v.msg) q.set("mot", v.msg);
         var page = /\.html$/.test(location.pathname) ? "carte-cadeau.html" : "carte-cadeau";
-        return new URL(page, location.href).href + "#" + q.toString();
+        return new URL(page, location.href).href + "#" +
+          giftEncode({ n: giftNumber, formule: v.formule, extras: extras, pour: v.to, de: v.from, mot: v.msg });
       };
       var giftExtraLine = document.querySelector("[data-gift-extra]");
       var out = {};
@@ -549,15 +582,14 @@
         var SERIF = '"Cormorant Garamond", Georgia, serif', SANS = 'Jost, "Helvetica Neue", Arial, sans-serif';
         var blob = null, blobUrl = "", pending = 0;
 
-        /* les choix arrivent par le lien de l'e-mail (#n=…&formule=…) */
-        var q = new URLSearchParams(location.hash.slice(1));
-        form.elements.n.value = q.get("n") || newCardNumber();
-        form.elements.formule.value = q.get("formule") || "";
-        var wanted = (q.get("extras") || "").split(",");
-        form.querySelectorAll('input[name="extras"]').forEach(function (box) { box.checked = wanted.indexOf(box.value) !== -1; });
-        form.elements.pour.value = q.get("pour") || "";
-        form.elements.de.value = q.get("de") || "";
-        form.elements.mot.value = q.get("mot") || "";
+        /* les choix arrivent par le lien de l'e-mail (giftDecode) */
+        var got = giftDecode(location.hash.slice(1));
+        form.elements.n.value = got.n || newCardNumber();
+        form.elements.formule.value = got.formule;
+        form.querySelectorAll('input[name="extras"]').forEach(function (box) { box.checked = got.extras.indexOf(box.value) !== -1; });
+        form.elements.pour.value = got.pour;
+        form.elements.de.value = got.de;
+        form.elements.mot.value = got.mot;
 
         var values = function () {
           return {

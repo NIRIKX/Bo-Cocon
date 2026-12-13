@@ -84,7 +84,10 @@
   (« n° 482917 »). Les anciennes cartes en BC-… restent valables (champ libre dans l’atelier). En bas de l’e-mail, un lien
   « Réservé à Bo’Cocon » ouvre la page privée `carte-cadeau.html` (en-tête `prive: oui` :
   pas d’ouverture animée, `noindex`, pas dans le menu) avec la commande déjà remplie (les
-  infos passent après le `#` de l’adresse, jamais envoyées au serveur). Cadenas : un code
+  infos passent après le `#` de l’adresse, jamais envoyées au serveur ; depuis le 13/12/2026
+  codées en base64 « url » + « .numéro » (`giftEncode` / `giftDecode`, js/main.js) : rien que
+  lettres, chiffres, « - », « _ », car la cuisinière recevait un lien non cliquable avec l’ancien
+  format #n=…&formule=… ; les anciens liens restent lus). Cadenas : un code
   de 10 chiffres choisi par la cuisinière le 07/12/2026 (elle voulait plus solide que le
   premier, à 4 chiffres), connu d’elle et du propriétaire (tous deux y ont accès), **jamais
   écrit dans le dépôt** : seulement son empreinte lente (`LOCK` dans js/main.js : PBKDF2
