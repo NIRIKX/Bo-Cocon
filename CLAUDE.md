@@ -78,8 +78,10 @@
   le texte passe sur 3 lignes sans `<br>`), carte « Transparence légale et confiance » de
   Mes engagements (`.pledge__sap`).
 - Carte cadeau numérique (idée de la cuisinière, faite le 07/12/2026 avec l’accord des
-  deux) : chaque commande d’Offrir reçoit un numéro `BC-AAMM-NNNN` (`newCardNumber`,
-  js/main.js), écrit dans l’e-mail et dans son objet. En bas de l’e-mail, un lien
+  deux) : chaque commande d’Offrir reçoit un numéro de 6 chiffres au hasard, sans espace
+  (`newCardNumber`, js/main.js ; « BC-AAMM-NNNN » jusqu’au 13/12/2026, raccourci à la demande
+  de la cuisinière : « seulement des numéros »), écrit dans l’e-mail et dans son objet
+  (« n° 482917 »). Les anciennes cartes en BC-… restent valables (champ libre dans l’atelier). En bas de l’e-mail, un lien
   « Réservé à Bo’Cocon » ouvre la page privée `carte-cadeau.html` (en-tête `prive: oui` :
   pas d’ouverture animée, `noindex`, pas dans le menu) avec la commande déjà remplie (les
   infos passent après le `#` de l’adresse, jamais envoyées au serveur). Cadenas : un code

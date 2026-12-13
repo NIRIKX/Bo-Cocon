@@ -393,11 +393,13 @@
     }
 
     /* ---------- Offrir : aperçu de la carte cadeau et e-mail prérempli ---------- */
-    /* Numéro de carte cadeau : BC-AAMM-NNNN (année, mois, 4 chiffres au hasard) */
+    /* Numéro de carte cadeau : 6 chiffres au hasard, par exemple 482917 (avant le 13/12/2026 :
+       BC-AAMM-NNNN ; la cuisinière a demandé plus court, seulement des chiffres). Sans espace :
+       on le retrouve tel quel en le cherchant dans Gmail. */
     function newCardNumber() {
-      var d = new Date(), n = 1000 + Math.floor(Math.random() * 9000);
-      try { var r = new Uint32Array(1); crypto.getRandomValues(r); n = 1000 + r[0] % 9000; } catch (err) { /* Math.random suffit */ }
-      return "BC-" + String(d.getFullYear()).slice(2) + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + n;
+      var n = 100000 + Math.floor(Math.random() * 900000);
+      try { var r = new Uint32Array(1); crypto.getRandomValues(r); n = 100000 + r[0] % 900000; } catch (err) {}
+      return String(n);
     }
 
     var giftForm = document.getElementById("gift-form");
@@ -459,7 +461,7 @@
           atelierLink(values, extras)
         ].join("\n");
         setMail(giftForm, giftOrder,
-          "Carte cadeau Bo’Cocon" + (values.formule ? " – " + values.formule : "") + extras.map(function (n) { return " + " + n; }).join("") + " – " + giftNumber,
+          "Carte cadeau Bo’Cocon" + (values.formule ? " – " + values.formule : "") + extras.map(function (n) { return " + " + n; }).join("") + " – n° " + giftNumber,
           body);
       };
       /* arrivée depuis « C'est pour offrir » : offrir.html?formule=…&extras=… */
