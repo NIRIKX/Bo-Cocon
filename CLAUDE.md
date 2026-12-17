@@ -127,6 +127,11 @@
   d’annonce, pages légales), aperçu en direct, brouillon, « Mettre en ligne », retour à
   une version d’avant ; contenu sorti des pages vers un fichier de contenu lu par
   outils/generer_pages.py ; ou bien un outil tout prêt (gratuit, moins simple).
+  **Choisi le 17/12/2026 : sur mesure, avec « vraiment tout dedans »** (blocs compris).
+  Plan proposé par étapes : 1) contenu sorti des pages (site identique) ; 2) page de
+  réglages + aperçu ; 3) connexion par code e-mail + enregistrer / mettre en ligne
+  (brouillon → en ligne) ; 4) couleurs, décors, bandeau ; 5) blocs ; 6) versions d’avant ;
+  7) essai avec elle + fiche. Attendre son feu vert pour commencer.
 - Propriété : aujourd’hui le dépôt est sur le compte GitHub du propriétaire ; il veut que
   le site appartienne à sa cousine (Bo’Cocon), qui ne sait pas gérer la technique.
   Proposé : tout au nom de l’entreprise avec l’adresse bococon.contact@gmail.com (compte
