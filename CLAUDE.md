@@ -110,6 +110,15 @@
   accord. Questions posées : avance immédiate → oui (réponse du
   09/12/2026) ; encore attendu : carte pour tout ou seulement les cartes cadeaux ? a-t-elle
   déjà une appli de paiement ?
+- Autonomie de la cuisinière (question du propriétaire, 17/12/2026) : une fois le site fini,
+  elle veut pouvoir le modifier seule (décor de Noël, couleurs, textes…) sans passer par lui.
+  Proposé : (1, conseillé) son propre accès à Claude (appli Claude, partie « Code », abonnement
+  payant) sur le dépôt : elle écrit ce qu’elle veut, Claude le fait sur le brouillon (adresse
+  d’aperçu), puis le met en ligne quand elle dit oui ; avec une petite fiche d’exemples ;
+  (2) un petit espace d’administration (formulaires pour textes, prix, photos, connexion GitHub)
+  + thèmes préparés à l’avance (Noël…) à activer d’un clic : gratuit mais plus limité ;
+  (3) Wix / Squarespace : déconseillé (payant, tout à refaire, perte de l’ouverture et de la
+  carte cadeau). Réponse attendue.
 - Propriété : aujourd’hui le dépôt est sur le compte GitHub du propriétaire ; il veut que
   le site appartienne à sa cousine (Bo’Cocon), qui ne sait pas gérer la technique.
   Proposé : tout au nom de l’entreprise avec l’adresse bococon.contact@gmail.com (compte
