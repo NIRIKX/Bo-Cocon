@@ -119,8 +119,14 @@
   + thèmes préparés à l’avance (Noël…) à activer d’un clic : gratuit mais plus limité ;
   (3) Wix / Squarespace : déconseillé (payant, tout à refaire, perte de l’ouverture et de la
   carte cadeau). Le propriétaire veut **d’abord en parler** : ne rien mettre en place avant
-  son accord (17/12/2026). Son souhait : un espace où elle peut vraiment tout changer, puis
-  un bouton « mettre en ligne ». Réflexion en cours.
+  son accord (17/12/2026). **Choix du propriétaire (17/12/2026) : un espace de réglages à
+  elle (pas son propre Claude)**, où elle peut vraiment tout changer, puis un bouton
+  « mettre en ligne ». À dessiner avec lui avant de faire quoi que ce soit. Proposé :
+  espace sur mesure bococon.fr/reglages (connexion par code reçu par e-mail), rubriques
+  comme le site (textes, formules et prix, photos, couleurs, décors de saison, bandeau
+  d’annonce, pages légales), aperçu en direct, brouillon, « Mettre en ligne », retour à
+  une version d’avant ; contenu sorti des pages vers un fichier de contenu lu par
+  outils/generer_pages.py ; ou bien un outil tout prêt (gratuit, moins simple).
 - Propriété : aujourd’hui le dépôt est sur le compte GitHub du propriétaire ; il veut que
   le site appartienne à sa cousine (Bo’Cocon), qui ne sait pas gérer la technique.
   Proposé : tout au nom de l’entreprise avec l’adresse bococon.contact@gmail.com (compte
